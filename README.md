@@ -11,7 +11,11 @@ Nội dung ở mức N3 trở xuống, câu ngắn để dễ thuộc. Chữ Há
 
 ## Mở web
 
-Cách nhanh nhất: tải repo về rồi mở `index.html` bằng trình duyệt. Không cần cài đặt gì.
+> [!TIP]
+> ### Cách nhanh nhất, không cần cài đặt gì
+>
+> 1. **[Tải file ZIP](https://github.com/truongcongchua/japanese-7-kaiwa/archive/refs/heads/main.zip)** rồi giải nén.
+> 2. Bấm đúp vào **`index.html`** để mở bằng trình duyệt.
 
 Nếu muốn chạy qua server trên máy:
 
