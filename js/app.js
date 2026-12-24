@@ -163,14 +163,14 @@
   function draw(only) {
     const nums = all("kaiwa").map(l => l[0]).filter(n => N7.cards[`kaiwa-${n}`]);
     const saved = store.get("draw", {});
-    let on = nums.includes(only) ? [only] : (saved.on || nums).filter(n => nums.includes(n)), used = saved.used || [], cur = null, timer;
+    let on = nums.includes(only) ? [only] : (saved.on || nums).filter(n => nums.includes(n)), used = saved.used || [], cur = null, next = null, timers = [];
     if (!on.length) on = nums;
     const save = () => store.set("draw", { on, used });
     const pool = () => on.flatMap(n => N7.cards[`kaiwa-${n}`].map((_, i) => `${n}-${i}`));
     const left = () => pool().filter(x => !used.includes(x));
     app.innerHTML = `<section class="draw" data-book-page="kaiwa"><div class="wrap"><h1>Bốc tình huống</h1><p>Bốc một tình huống như khi thi nói. Mỗi người lật một thẻ, đọc vai của mình rồi nói.</p>
       <fieldset class="picks"><legend>Bốc trong các bài</legend><button type="button" class="pick" data-n="all">Tất cả</button>${nums.map(n => `<button type="button" class="pick" data-n="${n}">${n}</button>`).join("")}</fieldset>
-      <div class="table"><div class="pile" aria-hidden="true"><i></i><i></i><i></i></div><div><button type="button" class="btn main" data-draw>Bốc</button><p data-left role="status"></p></div></div>
+      <div class="table"><div class="slots" aria-hidden="true">${["Bài", "Tình huống"].map(t => `<div class="reel"><small>${t}</small><div class="win"><div class="strip"><b>?</b></div></div></div>`).join("")}</div><div><button type="button" class="btn main" data-draw>Bốc</button><p data-left role="status"></p></div></div>
       <div data-deal></div><div data-sample></div></div></section>`;
     const deal = $("[data-deal]"), sample = $("[data-sample]"), go = $("[data-draw]");
     const info = () => {
@@ -193,7 +193,7 @@
         <dl>${row("{役割|やくわり}", r)}${row("{状況|じょうきょう}", s)}${row("すること", t)}</dl>
         ${x ? `<div class="rextra">${ja(x[0], "h3")}<ul>${x[1].map(l => ja(l, "li")).join("")}</ul></div>` : ""}${vi(v)}<button type="button" class="btn" data-hide>Úp lại</button></article></div>`;
     const flip = (el, open) => {
-      el.classList.toggle("open", open);
+      el.classList.toggle("open", open); el.classList.add("dealt");
       $(".rback", el).inert = open; $(".rfront", el).inert = !open;
       $(open ? ".rfront" : ".rback", el).focus({ preventScroll: true });
     };
@@ -204,14 +204,42 @@
       $$(".rcard", deal).forEach(c => { $(".rback", c).onclick = () => flip(c, true); $("[data-hide]", c).onclick = () => flip(c, false); });
       $("[data-sam]", deal).onclick = e => { e.target.remove(); dialogue(sample, d, "Hội thoại mẫu"); sample.scrollIntoView({ block: "start" }); };
     }
+    // Máy quay số: ô "Bài" dừng trước, ô "Tình huống" chậm dần rồi mới dừng
+    const reels = $$(".reel"), label = i => +i ? i : "Mẫu", some = (a, k) => Array.from({ length: k }, () => a[Math.random() * a.length | 0]);
+    const spin = (r, list, ms) => {
+      const s = $(".strip", r), cells = [s.lastElementChild.textContent, ...list];
+      r.classList.remove("hit");
+      s.style.transition = "none"; s.style.transform = "none";
+      s.innerHTML = cells.map(x => `<b>${x}</b>`).join("");
+      s.offsetHeight; // vẽ lại từ đầu dải số trước khi quay
+      s.style.transition = `transform ${ms}ms cubic-bezier(.2, .55, .12, 1)`;
+      s.style.transform = `translateY(${-100 * (cells.length - 1) / cells.length}%)`;
+    };
+    const land = (r, x) => { const s = $(".strip", r); s.style.transition = "none"; s.style.transform = "none"; s.innerHTML = `<b>${x}</b>`; r.classList.add("hit"); };
+    const reveal = () => {
+      timers.forEach(clearTimeout);
+      if (!go.isConnected || !next) return;
+      const [n, i] = next.split("-");
+      land(reels[0], n); land(reels[1], label(i));
+      cur = next; next = null; used.push(cur); save(); info(); show();
+      go.textContent = "Bốc tiếp";
+      $(".rback", deal).focus({ preventScroll: true });
+      timers = [setTimeout(() => deal.isConnected && deal.scrollIntoView({ block: "start" }), 500)];
+    };
     go.onclick = () => {
-      stop(); clearTimeout(timer);
+      if (next) return reveal(); // bấm lần nữa thì dừng ngay
+      stop(); timers.forEach(clearTimeout);
       let l = left();
       if (!l.length) { const p = pool(); used = used.filter(x => !p.includes(x)); l = p.length > 1 ? p.filter(x => x !== cur) : p; }
-      cur = l[Math.random() * l.length | 0]; used.push(cur); save();
+      next = l[Math.random() * l.length | 0];
       deal.innerHTML = sample.innerHTML = "";
-      go.disabled = true; $(".pile").classList.add("mix");
-      timer = setTimeout(() => { if (!go.isConnected) return; $(".pile").classList.remove("mix"); go.disabled = false; go.textContent = "Bốc tiếp"; info(); show(); $(".rback", deal).focus({ preventScroll: true }); deal.scrollIntoView({ block: "start" }); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 750);
+      const [n, i] = next.split("-"), one = on.length === 1, t = one ? 300 : 2200;
+      const say = x => { $("[data-left]").textContent = x; };
+      go.textContent = "Dừng luôn";
+      say(one ? "Tình huống nào đây…" : "Bài mấy đây…");
+      spin(reels[0], one ? [n] : [...some(on, 24), n], t);
+      spin(reels[1], [...some(N7.cards[`kaiwa-${n}`].map((_, k) => label(k)), 40), label(i)], t + 2000);
+      timers = [setTimeout(() => { land(reels[0], n); say(`Bài ${n}! Tình huống nào đây…`); }, t), setTimeout(reveal, t + 2200)];
     };
     info();
   }
