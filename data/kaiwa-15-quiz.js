@@ -41,3 +41,38 @@ N7.lessons["kaiwa-15"].quiz = {
     ["Bạn đậu phỏng vấn nhờ thầy cô luyện tập cho:", "{先生|せんせい}のおかげで、{面接|めんせつ}がうまくいきました。", "{先生|せんせい}のせいで、{面接|めんせつ}がうまくいきました。", "{先生|せんせい}のおかげで、{面接|めんせつ}に{落|お}ちました。", "{先生|せんせい}のかわりに、{面接|めんせつ}を{受|う}けました。", "おかげで đi với kết quả tốt."]
   ]
 };
+
+// Bản dịch của từng câu quiz, đúng thứ tự ở trên. Chỉ hiện sau khi trả lời.
+N7.lessons["kaiwa-15"].quizVi = {
+  "chia": [
+    "Thưa thầy/cô, em xách hành lý giúp thầy/cô nhé ạ?",
+    "Xin hãy để em phụ trách việc đó ạ.",
+    "Để tớ nấu gì cho cậu nhé?",
+    "Để tớ xách đồ cho nhé?",
+    "Thưa thầy/cô, để em khuân bàn ạ.",
+    "Để tớ đi mua bữa trưa cho cậu nhé?",
+    "Tôi không biết đường ra ga nên đang lúng túng."
+  ],
+  "ngu-phap": [
+    "Để tôi dẫn anh/chị ra ga nhé ạ?",
+    "Nhờ thầy/cô mà buổi phỏng vấn của em suôn sẻ ạ.",
+    "Nếu em giúp được thì để em phụ một tay nhé ạ?",
+    "Nhờ có Lan mà tớ lấy được tín chỉ đấy.",
+    "Trông nặng nhỉ. Để tớ xách cho nhé?",
+    "Thưa thầy/cô, xin hãy để em giúp việc đó ạ.",
+    "Cảm ơn cậu đã giúp. May mà có cậu.",
+    "Tôi pha trà mời anh/chị nhé ạ?",
+    "Nhờ thầy/cô mà tiếng Nhật của em giỏi lên ạ."
+  ],
+  "dap-lai": [
+    "Để em xách giúp nhé ạ?",
+    "Để tớ mua gì mang đến cho cậu nhé?",
+    "Xin lỗi, bác đang gặp khó khăn gì ạ?",
+    "Không có gì ạ. Có việc gì nữa thì thầy/cô cứ bảo em ạ.",
+    "Cảm ơn cậu đã giúp. May mà có cậu.",
+    "Nhờ thầy/cô mà buổi phỏng vấn của em suôn sẻ ạ."
+  ],
+  "doan-van": [
+    "Linh: Thưa thầy/cô, thầy/cô đang gặp khó khăn gì ạ?\nThầy/cô: Ừ, đang thiếu người chuẩn bị hội trường cho buổi hướng dẫn ngày mai…\nLinh: Nếu em giúp được thì để em phụ một tay nhé ạ?\nThầy/cô: Ơ, được không em?\nLinh: Vâng. Em giỏi khuân bàn nên xin hãy để em làm ạ.\nThầy/cô: Cảm ơn em. May quá.\n(Ngày hôm sau)\nThầy/cô: Nhờ có Linh mà xong sớm.\nLinh: Không có gì ạ. Có việc gì nữa thì thầy/cô cứ bảo em ạ."
+  ]
+};

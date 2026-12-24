@@ -42,3 +42,38 @@ N7.lessons["kaiwa-9"].quiz = {
     ["Bạn mình bị mất xe đạp ở chỗ cấm đỗ. Bạn đoán:", "{保管所|ほかんじょ}に{運|はこ}ばれたのかもしれないよ。", "{保管所|ほかんじょ}に{運|はこ}んでください。", "{保管所|ほかんじょ}に{運|はこ}んであるね。", "{保管所|ほかんじょ}に{運|はこ}んでおいたよ。", "Phỏng đoán: ～のかもしれない."]
   ]
 };
+
+// Bản dịch của từng câu quiz, đúng thứ tự ở trên. Chỉ hiện sau khi trả lời.
+N7.lessons["kaiwa-9"].quizVi = {
+  "chia": [
+    "Tôi lỡ đánh rơi ví ạ…",
+    "Tớ lỡ làm mất cặp rồi.",
+    "Là ví màu đen, loại gập đôi được ạ.",
+    "Tôi đã nhờ họ làm sao để thẻ không bị dùng ạ.",
+    "Khi tôi về đến căn hộ thì máy tính đã biến mất.",
+    "Trên xe đạp có dán nhãn ghi tên.",
+    "Tôi đã để xe đạp ở trước nhà ga."
+  ],
+  "ngu-phap": [
+    "Xin lỗi, cho tôi hỏi. Tôi lỡ đánh rơi ví ạ…",
+    "Là cặp màu nâu, loại đeo vai ạ.",
+    "Bên trong có thẻ học sinh và tiền mặt ạ.",
+    "Có thể xe đạp đã bị lấy trộm.",
+    "Tôi hoàn toàn không biết đã làm mất lúc nào.",
+    "Tôi ngủ trên tàu, tỉnh ra thì cặp đã biến mất.",
+    "Tôi đã gọi điện cho ngân hàng nhờ khóa thẻ.",
+    "Tớ lỡ làm mất cặp rồi.",
+    "Ví màu đen, loại dài ạ."
+  ],
+  "dap-lai": [
+    "Xin lỗi, cho tôi hỏi. Tôi lỡ đánh rơi ví ạ…",
+    "Này, tớ lỡ làm mất cặp rồi.",
+    "Là ví màu đen, loại dài ạ.",
+    "10.000 yên tiền mặt và thẻ học sinh ạ.",
+    "Vâng, nhờ anh/chị giúp ạ.",
+    "Có thể xe đã bị chở đến bãi giữ xe đấy."
+  ],
+  "doan-van": [
+    "Linh: Xin lỗi, cho tôi hỏi. Tôi lỡ để quên cặp trên tàu ạ…\nNhân viên nhà ga: Cặp như thế nào ạ?\nLinh: Cặp màu xanh, loại đeo vai ạ.\nNhân viên nhà ga: Bên trong có gì ạ?\nLinh: Sách tiếng Nhật và ví ạ.\nNhân viên nhà ga: Anh/chị đã ngồi khoảng chỗ nào ạ?\nLinh: Tôi nghĩ là khoảng giữa tàu, nhưng không biết là toa thứ mấy.\nNhân viên nhà ga: Tôi hiểu rồi. Tìm thấy thì chúng tôi sẽ liên lạc."
+  ]
+};

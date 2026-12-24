@@ -41,3 +41,38 @@ N7.lessons["kaiwa-13"].quiz = {
     ["Bạn gọi điện đến phòng tuyển sinh. Câu mở đầu:", "もしもし、さくら{大学|だいがく}の{入試課|にゅうしか}でしょうか。", "もしもし、{入試課|にゅうしか}？", "ねえ、さくら{大学|だいがく}だよね。", "{入試課|にゅうしか}を{送|おく}ってください。", "Xác nhận nơi gọi đến: ～でしょうか."]
   ]
 };
+
+// Bản dịch của từng câu quiz, đúng thứ tự ở trên. Chỉ hiện sau khi trả lời.
+N7.lessons["kaiwa-13"].quizVi = {
+  "chia": [
+    "Thầy/cô sửa lỗi sai giúp em được không ạ?",
+    "Anh/chị làm người bảo lãnh cho em được không ạ?",
+    "Cậu cùng tìm căn hộ với tớ được không?",
+    "Bác cho cháu chậm tiền nhà một chút được không ạ?",
+    "Em muốn nói giỏi hơn nên anh/chị giúp em luyện tập được không ạ?",
+    "Chuyện này hơi khó nhờ, nhưng anh/chị giúp em được không ạ?",
+    "Tháng này em không trả được tiền nhà ạ."
+  ],
+  "ngu-phap": [
+    "Phiền cậu chút, cho tớ mượn video anime được không?",
+    "Em xin lỗi vì làm phiền lúc thầy/cô bận, thầy/cô chỉ giúp em được không ạ?",
+    "Thưa thầy/cô, em muốn nhờ thầy/cô sửa bài văn ạ…",
+    "Tớ có từ không hiểu, cậu chỉ giúp tớ được không?",
+    "Anh/chị gửi giúp tôi tờ giới thiệu được không ạ?",
+    "Anh/chị đổi ngày phỏng vấn sang ngày mai giúp em được không ạ?",
+    "Tôi đã được đàn anh/chị giới thiệu cho việc làm thêm.",
+    "Em nhờ chuyện như thế này có được không ạ?",
+    "Anh/chị chờ đến tuần sau giúp em được không ạ?"
+  ],
+  "dap-lai": [
+    "Thầy/cô sửa lỗi sai giúp em được không ạ?",
+    "Cậu cùng tìm căn hộ với tớ được không?",
+    "Chuyện này hơi khó nhờ ạ…",
+    "Em cảm ơn ạ. May quá ạ.",
+    "Bác cho cháu trả tiền nhà chậm đến tuần sau được không ạ?",
+    "A lô, có phải phòng tuyển sinh Đại học Sakura không ạ?"
+  ],
+  "doan-van": [
+    "Lan: Thưa thầy/cô, em xin lỗi vì làm phiền lúc thầy/cô bận. Em có chút việc muốn nhờ ạ…\nThầy/cô: Ừ, việc gì vậy?\nLan: Thật ra tháng sau em phỏng vấn vào trường dạy nghề. Nhưng đây là lần đầu em phỏng vấn nên em rất lo ạ.\nThầy/cô: Vậy à.\nLan: Vì vậy, thầy/cô xem em luyện tập giúp em được không ạ?\nThầy/cô: Được chứ. Chiều mai thì sao?\nLan: Em cảm ơn ạ. Thầy/cô giúp em nhiều quá ạ."
+  ]
+};

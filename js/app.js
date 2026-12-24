@@ -58,10 +58,11 @@
     if (s) return `<span class="state done">Quiz ${s[0]}/${s[1]}</span>`;
     return N7.lessons[`${b}-${n}`] ? `<span class="state ready">Học được</span>` : `<span class="state">Để trống</span>`;
   };
-  const tocKaiwa = h => `<section class="toc" data-book-page="kaiwa"><div class="wrap"><${h} style="font-size:34px" lang="ja">会話に挑戦！</${h}><p>22 bài, chia theo ba chặng của sách.</p><a class="btn main tdraw" href="#/kaiwa/boc">Bốc tình huống</a>
+  const BOOK = { kaiwa: ruby("{会話|かいわ}に{挑戦|ちょうせん}！"), topic: ruby("トピックによる{日本語|にほんご}{総合|そうごう}{演習|えんしゅう}") };
+  const tocKaiwa = h => `<section class="toc" data-book-page="kaiwa"><div class="wrap"><${h} style="font-size:34px" lang="ja">${BOOK.kaiwa}</${h}><p>22 bài, chia theo ba chặng của sách.</p><a class="btn main tdraw" href="#/kaiwa/boc">Bốc tình huống</a>
     ${N7.books.kaiwa.parts.map(p => `<div class="part"><div class="part-h">${ja(p.title, "h3")}${vi(p.vi)}</div><ul class="rows">
       ${p.lessons.map(([n, t, v]) => `<li><a href="#/kaiwa/${n}"><span class="num">${n}</span><span>${ja(t, "strong")}${vi(v, "span")}</span>${state("kaiwa", n)}</a></li>`).join("")}</ul></div>`).join("")}</div></section>`;
-  const tocTopic = h => `<section class="toc" data-book-page="topic"><div class="wrap"><${h} style="font-size:34px" lang="ja">トピックによる日本語総合演習</${h}><p>Các chủ đề có trong file sách của bạn.</p>
+  const tocTopic = h => `<section class="toc" data-book-page="topic"><div class="wrap"><${h} style="font-size:34px" lang="ja">${BOOK.topic}</${h}><p>Các chủ đề có trong file sách của bạn.</p>
     <ul class="units">${all("topic").map(([n, t, v]) => `<li><a href="#/topic/${n}"><span class="num">${n}</span>${ja(t, "strong")}${vi(v)}${state("topic", n)}</a></li>`).join("")}</ul></div></section>`;
 
   // Nút mở lại phần đang học dở
@@ -73,7 +74,7 @@
     app.innerHTML = `<section class="hero"><div class="wrap talk">
       <div class="say">${face("A", true)}<div class="bubble l"><h1 lang="ja">${ruby("{今日|きょう}は、{何|なに}を{練習|れんしゅう}しますか。")}</h1>${vi("Hôm nay mình luyện gì nhỉ?")}${resume()}</div></div>
       <div class="say me"><div class="replies">
-        <a class="bubble r reply" style="--bg:var(--kaiwa)" href="#/kaiwa"><h2 lang="ja">会話に挑戦！</h2><p>Mẫu câu, hội thoại mẫu và tình huống đóng vai.</p><small>Đã làm quiz ${doneCount("kaiwa")}/${all("kaiwa").filter(l => N7.lessons[`kaiwa-${l[0]}`]).length} bài</small></a>
+        <a class="bubble r reply" style="--bg:var(--kaiwa)" href="#/kaiwa"><h2 lang="ja">${BOOK.kaiwa}</h2><p>Mẫu câu, hội thoại mẫu và tình huống đóng vai.</p><small>Đã làm quiz ${doneCount("kaiwa")}/${all("kaiwa").filter(l => N7.lessons[`kaiwa-${l[0]}`]).length} bài</small></a>
         <a class="bubble r reply" style="--bg:var(--topic)" href="#/topic"><h2 lang="ja">トピック</h2><p>Từ vựng, ngữ pháp và bài tập theo chủ đề.</p><small>Đã làm quiz ${doneCount("topic")}/${all("topic").length} bài</small></a>
       </div>${face("B")}</div></div></section>${tocKaiwa("h2")}${tocTopic("h2")}`;
   };
@@ -87,7 +88,7 @@
         (mode === "list"
           ? `<div class="words">${list.map(([w, m, k]) => `<div class="word">${playBtn(w)}${ja(w, "b", k ? "key" : "")}${vi(m, "span")}</div>`).join("")}</div>
              ${list.some(w => w[2]) ? `<p class="legend"><i>Từ tô vàng</i> là từ sách đánh dấu *, hay dùng và nên thuộc.</p>` : ""}`
-          : `<div class="flash"><button type="button" class="fcard" aria-live="polite">${flipped ? `${ja(deck[i][0], "b")}<span>${deck[i][1]}</span>` : `<b lang="ja">${plain(deck[i][0])}</b><em>Bấm để xem cách đọc và nghĩa</em>`}</button>
+          : `<div class="flash"><button type="button" class="fcard" aria-live="polite">${flipped ? `${ja(deck[i][0], "b")}${vi(deck[i][1], "span")}` : `<b lang="ja">${plain(deck[i][0])}</b><em>Bấm để xem cách đọc và nghĩa</em>`}</button>
              <div class="fctl"><button type="button" class="btn" data-go="-1" ${i ? "" : "disabled"}>Từ trước</button><span>${i + 1}/${deck.length}</span><button type="button" class="btn main" data-go="1">${i < deck.length - 1 ? "Từ tiếp" : "Trộn lại"}</button></div></div>`);
       $$("[data-m]", el).forEach(b => b.onclick = () => { mode = b.dataset.m; flipped = false; draw(); $(`[data-m=${mode}]`, el).focus(); });
       const c = $(".fcard", el);
@@ -110,20 +111,20 @@
   };
 
   /* ---------- Hội thoại theo 会話の流れ ---------- */
-  function dialogue(el, d, title) {
+  function dialogue(el, d, title, sub = "") {
     let mode = "read";
     const hasBlank = d.flow.some(s => s.lines.some(l => l[1].includes("[[")));
-    const modes = [["read", "Đọc cả bài"], ...(hasBlank ? [["blank", "Tự điền chỗ trống"]] : []), ["A", `Đóng vai ${plain(d.a)}`], ["B", `Đóng vai ${plain(d.b)}`]];
+    const modes = [["read", "Đọc cả bài"], ...(hasBlank ? [["blank", "Tự điền chỗ trống"]] : []), ["A", `Đóng vai ${ja(d.a)}`], ["B", `Đóng vai ${ja(d.b)}`]];
     const text = s => ruby(s.replace(/\[\[(.+?)\]\]/g, (_, a) => mode === "blank" ? `<button type="button" class="blank" data-a="${a}">bấm để mở</button>` : `<span class="blank">${a}</span>`));
     const inner = ([, t, v]) => ja(t.includes("[[") ? "" : t, "p").replace(/><\/p>$/, `>${text(t)}</p>`) + vi(v);
     const draw = () => {
       stop();
       el.innerHTML = `<div class="bar"><h2>${title}</h2><button type="button" class="btn main" data-play>Nghe cả bài</button></div>
-        <p class="scene">${d.scene}</p>
+        ${sub}<p class="scene">${d.scene}</p>
         <div class="bar"><div class="seg" role="group" aria-label="Cách luyện">${modes.map(([k, n]) => `<button type="button" data-m="${k}" aria-pressed="${k === mode}">${n}</button>`).join("")}</div></div>
         <div>${d.flow.map((s, i) => `<section class="step"><div class="rail"><div><i>${i + 1}</i><div>${ja(s.step, "strong")}${vi(s.vi, "span")}</div></div></div><div class="lines">
           ${s.lines.map((l, j) => {
-            const b = l[0] === "B", av = `<div class="who">${face(d.faces ? d.faces[b ? 1 : 0] : l[0])}<span lang="ja">${plain(b ? d.b : d.a)}</span></div>`;
+            const b = l[0] === "B", av = `<div class="who">${face(d.faces ? d.faces[b ? 1 : 0] : l[0])}${ja(b ? d.b : d.a)}</div>`;
             const bub = `<div class="bubble ${b ? "r" : "l"}" data-l="${i}-${j}">${l[0] === mode ? `<button type="button" class="hide" data-l="${i}-${j}">Tự nói, rồi bấm để xem</button>` : inner(l)}</div>`;
             return `<div class="line ${b ? "b" : "a"}" id="l${i}-${j}">${b ? bub + av : av + bub}</div>`;
           }).join("")}</div></section>`).join("")}</div>`;
@@ -152,7 +153,7 @@
     const draw = () => {
       el.innerHTML = `<div class="bar"><h2>Chọn tình huống để luyện</h2>${n ? `<a class="btn" href="#/kaiwa/boc/${n}">Bốc ngẫu nhiên</a>` : ""}</div><div class="themes">${list.map((s, i) => `<button type="button" class="theme" data-i="${i}" aria-pressed="${i === cur}"><span class="n">${i + 1}</span>${ja(s.t, "b")}${vi(s.vi, "span")}</button>`).join("")}</div><div class="slotd"></div>`;
       const s = list[cur], box = $(".slotd", el);
-      if (s.dialogue) dialogue(box, s.dialogue, s.vi);
+      if (s.dialogue) dialogue(box, s.dialogue, `Tình huống ${cur + 1}`, vi(s.vi));
       else box.innerHTML = `<div class="empty"><h2>Chưa có bài hội thoại cho tình huống ${cur + 1}</h2><p>Thử tự nói theo ba bước: chào hỏi, gây ấn tượng, kết thúc.</p></div>`;
       $$(".theme", el).forEach(b => b.onclick = () => { stop(); cur = +b.dataset.i; draw(); $(`[data-i="${cur}"]`, el).focus({ preventScroll: true }); });
     };
@@ -186,12 +187,12 @@
       if (!on.length) on = nums;
       save(); info();
     });
-    const row = (k, t) => `<div><dt lang="ja">${ruby(k)}</dt>${ja(t, "dd")}</div>`;
+    const row = (k, t, v) => `<div><dt lang="ja">${ruby(k)}</dt><dd>${ja(t, "p")}${vi(v)}</dd></div>`;
     const card = (who, [r, s, t, v, x], f) => `<div class="rcard" data-who="${who}">
       <button type="button" class="rback">${face(f)}<b>${who}</b><span>Bấm để lật</span></button>
       <article class="rfront" tabindex="-1" aria-label="Role card ${who}" inert><h2 lang="ja">ロールカード ${who}</h2>
-        <dl>${row("{役割|やくわり}", r)}${row("{状況|じょうきょう}", s)}${row("すること", t)}</dl>
-        ${x ? `<div class="rextra">${ja(x[0], "h3")}<ul>${x[1].map(l => ja(l, "li")).join("")}</ul></div>` : ""}${vi(v)}<button type="button" class="btn" data-hide>Úp lại</button></article></div>`;
+        <dl>${row("{役割|やくわり}", r, v[0])}${row("{状況|じょうきょう}", s, v[1])}${row("すること", t, v[2])}</dl>
+        ${x ? `<div class="rextra">${ja(x[0], "h3")}${vi(x[2])}<ul>${x[1].map((l, k) => `<li>${ja(l)}${vi(x[3][k])}</li>`).join("")}</ul></div>` : ""}<button type="button" class="btn" data-hide>Úp lại</button></article></div>`;
     const flip = (el, open) => {
       el.classList.toggle("open", open); el.classList.add("dealt");
       $(".rback", el).inert = open; $(".rfront", el).inert = !open;
@@ -199,7 +200,7 @@
     };
     function show() {
       const [n, i] = cur.split("-").map(Number), L = N7.lessons[`kaiwa-${n}`], d = i ? L.situations[i - 1].dialogue : L.model, two = N7.cards[`kaiwa-${n}`][i];
-      deal.innerHTML = `<div class="bar"><div><h2>Bài ${n}, ${i ? `tình huống ${i} cuối bài` : "role card trong sách"}</h2><p lang="ja">＊${d.flow[0].lines[0][0]}さんから{0}</p></div><button type="button" class="btn" data-sam>Xem hội thoại mẫu</button></div>
+      deal.innerHTML = `<div class="bar"><div><h2>Bài ${n}, ${i ? `tình huống ${i} cuối bài` : "role card trong sách"}</h2><p lang="ja">＊${d.flow[0].lines[0][0]}さんから{0}</p>${vi(`${d.flow[0].lines[0][0]} nói trước.`)}</div><button type="button" class="btn" data-sam>Xem hội thoại mẫu</button></div>
         <div class="rcards">${card("A", two[0], d.faces ? d.faces[0] : "A")}${card("B", two[1], d.faces ? d.faces[1] : "B")}</div>`.replace("{0}", ruby("{話|はな}しましょう"));
       $$(".rcard", deal).forEach(c => { $(".rback", c).onclick = () => flip(c, true); $("[data-hide]", c).onclick = () => flip(c, false); });
       $("[data-sam]", deal).onclick = e => { e.target.remove(); dialogue(sample, d, "Hội thoại mẫu"); sample.scrollIntoView({ block: "start" }); };
@@ -246,7 +247,7 @@
 
   /* ---------- Bài tập trong sách ---------- */
   function exercises(el, list) {
-    el.innerHTML = list.map((e, i) => `<section class="sec${e.type === "read" ? " read" : ""}"><div class="bar"><div>${ja(e.title, "h2")}<p>${e.vi}</p></div></div><ol class="ex">${e.items.map((q, j) => `<li><span class="n">${j + 1}</span>${ja(mark(q[0]), "p", "q")}
+    el.innerHTML = list.map((e, i) => `<section class="sec${e.type === "read" ? " read" : ""}"><div class="bar"><div>${ja(e.title, "h2")}<p>${e.vi}</p></div></div><ol class="ex">${e.items.map((q, j) => `<li><span class="n">${j + 1}</span>${e.type === "read" ? ja(mark(q[0]), "p", "q") : `<div>${ja(mark(q[0]), "p", "q")}${vi(q[3])}</div>`}
       ${e.type === "read" ? playBtn(q[0]) + vi(q[1]) : e.type === "tf" ? `<div class="ox"><button type="button" data-q="${i}-${j}-1" aria-label="Đúng">○</button><button type="button" data-q="${i}-${j}-0" aria-label="Sai">×</button></div>` : `<button type="button" class="hide" data-o="${i}-${j}">Xem đáp án gợi ý</button>`}</li>`).join("")}</ol></section>`).join("");
     const fb = (li, html, bad) => { $(".fb", li)?.remove(); li.insertAdjacentHTML("beforeend", `<p class="fb${bad ? " bad" : ""}" role="status">${html}</p>`); };
     $$("[data-q]", el).forEach(b => b.onclick = () => {
@@ -254,7 +255,7 @@
       $$(".ox button", li).forEach(x => x.className = ""); b.className = ok ? "ok" : "no";
       fb(li, `<b>${ok ? "Đúng." : "Chưa đúng."}</b> ${ruby(q[2])}`, !ok);
     });
-    $$("[data-o]", el).forEach(b => b.onclick = () => { const [i, j] = b.dataset.o.split("-"), q = list[i].items[j]; fb(b.closest("li"), `${ja(q[1], "b")}<br>${q[2]}`); b.remove(); });
+    $$("[data-o]", el).forEach(b => b.onclick = () => { const [i, j] = b.dataset.o.split("-"), q = list[i].items[j]; fb(b.closest("li"), `${ja(q[1], "b")}${vi(q[2], "span")}`); b.remove(); });
   }
 
   /* ---------- Quiz ---------- */
@@ -263,7 +264,16 @@
     const start = list => { qs = list; i = 0; log = []; ask(); };
     const norm = s => s.replace(/[\s。、.]/g, "");
     const TASK = { choice: "Chọn đáp án đúng", fill: "Điền vào chỗ trống", order: "Xếp thành câu tiếng Nhật" };
-    const answer = q => q.type === "choice" ? q.o[q.a] : q.type === "fill" ? q.a[0] : q.o.join("");
+    // Đáp án câu điền: ghép chữ Hán với cách đọc cũng có trong danh sách đáp án, bỏ phần kana chung ở đầu và đuôi
+    const read = a => {
+      const r = a.find(x => /^[ぁ-んァ-ヶー]+$/.test(x));
+      if (!r || !/[一-龥々]/.test(a[0])) return a[0];
+      const o = a[0][0] === "お" ? 1 : 0;
+      let k = 0;
+      while (/[ぁ-ん]/.test(a[0].at(-1 - k)) && a[0].at(-1 - k) === r.at(-1 - k)) k++;
+      return `${a[0].slice(0, o)}{${a[0].slice(o, a[0].length - k)}|${r.slice(o, r.length - k)}}${a[0].slice(a[0].length - k)}`;
+    };
+    const answer = q => q.type === "choice" ? q.o[q.a] : q.type === "fill" ? read(q.a) : q.o.join("");
     function ask() {
       const q = qs[i];
       el.innerHTML = `<div class="quiz"><div class="dots" role="img" aria-label="Câu ${i + 1} trên ${qs.length}">${qs.map((_, k) => `<i class="${k < i ? (log[k] ? "ok" : "no") : k === i ? "cur" : ""}"></i>`).join("")}</div>
@@ -298,7 +308,7 @@
         log[i] = ok;
         hub?.on(q, ok);
         $(".dots", el).children[i].className = ok ? "ok" : "no";
-        $(".out", el).innerHTML = `<div class="result${ok ? "" : " bad"}"><strong>${ok ? "Đúng rồi." : `Chưa đúng. Đáp án: ${ja(answer(q))}`}</strong><p lang="ja">${ruby(q.why)}</p><button type="button" class="btn main" data-next>${i < qs.length - 1 ? "Câu tiếp" : "Xem kết quả"}</button></div>`;
+        $(".out", el).innerHTML = `<div class="result${ok ? "" : " bad"}"><strong>${ok ? "Đúng rồi." : `Chưa đúng. Đáp án: ${ja(answer(q))}`}</strong><p lang="ja">${ruby(q.why)}</p>${q.vi ? vi(q.vi) : ""}${q.textVi && qs[i + 1]?.text !== q.text ? `<div class="vi ptr"><b>Dịch cả đoạn</b><br>${q.textVi.replace(/\n/g, "<br>")}</div>` : ""}<button type="button" class="btn main" data-next>${i < qs.length - 1 ? "Câu tiếp" : "Xem kết quả"}</button></div>`;
         const n = $("[data-next]", el);
         n.onclick = () => { i++; i < qs.length ? ask() : end(); };
         n.focus();
@@ -308,7 +318,7 @@
       const ok = log.filter(Boolean).length, wrong = qs.filter((_, k) => !log[k]);
       el.innerHTML = `<div class="quiz end"><p class="score">${ok}/${qs.length}</p><p>${wrong.length ? `Còn ${wrong.length} câu cần xem lại.` : "Bạn trả lời đúng hết."}</p>
         <div class="btns">${wrong.length ? `<button type="button" class="btn main" data-w>Làm lại câu sai</button>` : ""}<button type="button" class="btn" data-r>${hub ? hub.again : "Làm lại từ đầu"}</button>${hub ? `<button type="button" class="btn" data-h>Chọn dạng khác</button>` : ""}</div>
-        ${wrong.length ? `<ul class="ex">${wrong.map(q => `<li>${ja(mark(q.q), "p", "q")}<p lang="ja"><b>${ruby(answer(q))}</b></p><p lang="ja">${ruby(q.why)}</p></li>`).join("")}</ul>` : ""}</div>`;
+        ${wrong.length ? `<ul class="ex">${wrong.map(q => `<li>${ja(mark(q.q), "p", "q")}<p lang="ja"><b>${ruby(answer(q))}</b></p><p lang="ja">${ruby(q.why)}</p>${q.vi ? vi(q.vi) : ""}</li>`).join("")}</ul>` : ""}</div>`;
       const w = $("[data-w]", el); if (w) w.onclick = () => start(wrong);
       $("[data-r]", el).onclick = () => hub ? hub.next() : start(shuffle(bank));
       const h = $("[data-h]", el); if (h) h.onclick = hub.menu;
@@ -382,32 +392,39 @@
       const t = ja0.replace(/\[\[|\]\]/g, ""), n = plain(t).length;
       if (n >= 9 && n <= 45 && !list.some(x => alike(plain(x[0]), plain(t)) > .6 || alike(x[1], m) > .7)) list.push([t, m]);
     }
-    return list.map(([t, m]) => ({ id: `s:${plain(t)}`, make: () => ({ type: "choice", q: `“${m}”`, o: [t, ...shuffle(list.filter(x => x[0] !== t && alike(x[1], m) < .45 && alike(plain(x[0]), plain(t)) < .4)).slice(0, 3).map(x => x[0])], a: 0, why: `${t}<br>${m}` }) }));
+    return list.map(([t, m]) => ({ id: `s:${plain(t)}`, make: () => ({ type: "choice", q: `“${m}”`, o: [t, ...shuffle(list.filter(x => x[0] !== t && alike(x[1], m) < .45 && alike(plain(x[0]), plain(t)) < .4)).slice(0, 3).map(x => x[0])], a: 0, why: t, vi: m }) }));
+  }
+  // Tách đoạn thành câu kèm bản dịch; số câu hai bên lệch nhau thì bỏ bản dịch, không ghép bừa
+  function split(t, v) {
+    const ts = t.split(/(?<=。)/), vs = v.split(/(?<=[.!?…])\s+(?=[\p{Lu}“(①②③])/u), size = s => (s.match(/[。？！]/g) || []).length || 1;
+    const same = ts.reduce((n, s) => n + size(s), 0) === vs.length;
+    let at = 0;
+    return ts.map(s => [s, ts.length === 1 ? v : same ? vs.slice(at, at += size(s)).join(" ") : ""]);
   }
   function sentence(L, w) {
-    const all = [...L.patterns.map(p => p.ex), ...talk(L).map(l => l[1]), ...(L.exercises || []).flatMap(e => e.items.flatMap(i => e.type === "open" ? [i[0], i[1]] : e.type === "tf" && !i[1] ? [] : [i[0]]))];
-    return all.flatMap(t => t.replace(/\[\[|\]\]/g, "").split(/(?<=。)/)).map(t => (t.match(/「/g) || []).length === (t.match(/」/g) || []).length ? t : t.replace(/[「」]/g, ""))
-      .filter(t => t.includes(w) && t.endsWith("。") && !/[＿：①②③→]/.test(t) && plain(t).length <= 48 && plain(t).length > plain(w).length + 4).sort((a, b) => plain(a).length - plain(b).length)[0];
+    const all = [...L.patterns.map(p => [p.ex, p.exvi]), ...talk(L).map(l => [l[1], l[2]]), ...(L.exercises || []).flatMap(e => e.items.flatMap(i => e.type === "open" ? [[i[0], i[3]], [i[1], i[2]]] : e.type === "read" ? [i] : i[1] ? [[i[0], i[3]]] : []))];
+    return all.flatMap(([t, v]) => split(t.replace(/\[\[|\]\]/g, ""), v)).map(([t, v]) => [(t.match(/「/g) || []).length === (t.match(/」/g) || []).length ? t : t.replace(/[「」]/g, ""), v]).map(([t, v]) => [t, v || N7.dich[plain(t)]])
+      .filter(([t]) => t.includes(w) && t.endsWith("。") && !/[＿：①②③→]/.test(t) && plain(t).length <= 48 && plain(t).length > plain(w).length + 4).sort((a, b) => !a[1] - !b[1] || plain(a[0]).length - plain(b[0]).length)[0] || [];
   }
   const swap = (w, fn) => [...w.matchAll(RB)].flatMap(m => fn(m[1], m[2], w.slice(m.index + m[0].length)).map(x => w.slice(0, m.index) + x + w.slice(m.index + m[0].length)));
   function autoBank(L) {
     const V = L.vocab, name = w => plain(w), out = { "doc-kanji": [], "viet-kanji": [], nghia: [] };
     const gloss = m => m.toLowerCase().replace(/\(.*?\)/g, "").split(/[,;/]/).map(x => x.trim()).filter(Boolean);
     const near = (a, b) => name(a[0]) === name(b[0]) || N7.alike.some(g => g.includes(name(a[0])) && g.includes(name(b[0]))) || gloss(a[1]).some(x => gloss(b[1]).some(y => x.includes(y) || y.includes(x)));
-    const choice = (q, right, wrong, why) => ({ type: "choice", q, o: [right, ...wrong], a: 0, why });
+    const choice = (q, right, wrong, why, vi) => ({ type: "choice", q, o: [right, ...wrong], a: 0, why, vi });
     V.forEach((v, n) => {
-      const [w, m] = v, t = base(w), why = `${w}: ${m}`;
+      const [w, m] = v, t = base(w);
       if (t.includes("{")) {
-        const s = sentence(L, t), show = x => s ? s.split(t).join(`[[${x}]]`) : `[[${x}]]`;
+        const [s, tr] = sentence(L, t), full = [s ? `${w}<br>${s}` : w, tr ? `${m}<br>${tr}` : m], show = x => s ? s.split(t).join(`[[${x}]]`) : `[[${x}]]`;
         const rd = [...new Set(shuffle(swap(t, (k, r, tail) => N7.kun[k + r] || N7.yomi[k] || (k.length === 1 ? kunMiss(k, r, tail) : misread(r)))).map(kana))].filter(x => x !== kana(t));
         const wr = N7.kaki[plain(t)] || [...new Set(shuffle(swap(t, k => [...k].flatMap((c, i) => (N7.look[c] || []).map(x => k.slice(0, i) + x + k.slice(i + 1))))).map(plain))].filter(x => x !== plain(t));
         const alt = [...new Set(shuffle(swap(t, k => k.length < 2 ? [] : (N7.look[k[0]] || []).flatMap(a => (N7.look[k.at(-1)] || []).map(b => a + k.slice(1, -1) + b)))).map(plain))].filter(x => !wr.includes(x) && x !== plain(t));
-        out["doc-kanji"].push({ id: `d:${plain(w)}`, make: () => choice(show(plain(t)), kana(t), rd.slice(0, 3), why) });
-        if (!L.model) out["viet-kanji"].push({ id: `v:${plain(w)}`, make: () => choice(`${show(kana(t))} <small>(${m})</small>`, plain(t), [...wr, ...alt].slice(0, 3), why) });
+        out["doc-kanji"].push({ id: `d:${plain(w)}`, make: () => choice(show(plain(t)), kana(t), rd.slice(0, 3), ...full) });
+        if (!L.model) out["viet-kanji"].push({ id: `v:${plain(w)}`, make: () => choice(`${show(kana(t))} <small class="vi">(${m})</small>`, plain(t), [...wr, ...alt].slice(0, 3), ...full) });
       }
       const far = shuffle(V.filter((x, k) => k !== n && !near(v, x))), pick = [];
       for (const x of far) if (pick.length < 3 && !pick.some(y => near(x, y))) pick.push(x);
-      out.nghia.push({ id: `n:${plain(w)}`, make: () => Math.random() < .5 ? choice(w, m, pick.map(x => x[1]), why) : choice(`“${m}” là từ nào?`, w, pick.map(x => x[0]), why) });
+      out.nghia.push({ id: `n:${plain(w)}`, make: () => Math.random() < .5 ? choice(w, m, pick.map(x => x[1]), w, m) : choice(`“${m}” là từ nào?`, w, pick.map(x => x[0]), w, m) });
     });
     return out;
   }
@@ -416,18 +433,20 @@
     if (L.model) out["noi-cau"] = sayBank(L);
     const STAR = "Bốn mảnh ghép vào bốn chỗ trống. Mảnh nào ở vị trí ★?";
     for (const [k, list] of Object.entries(L.quiz)) {
-      const add = (x, text) => {
+      const tr = L.quizVi[k];
+      const add = (x, i, p, j) => {
         let q;
         if (!Array.isArray(x)) q = { ...x };
         else if (k === "chia") q = { type: "fill", q: x[0], hint: x[1], a: x[2], why: x[3] };
         else if (k === "sap-xep" && x.length === 3) q = { type: "order", q: x[0], o: x[1], why: x[2] };
-        else if (k === "sap-xep") q = { type: "choice", task: STAR, q: `${x[0]}${x[1].map((_, i) => i === x[3] ? " ＿★＿ " : " ＿＿＿ ").join("")}${x[2]}`, o: x[1], a: x[3], why: `${x[0]}${x[1].join("")}${x[2]}<br>${x[4]}` };
+        else if (k === "sap-xep") q = { type: "choice", task: STAR, q: `${x[0]}${x[1].map((_, i) => i === x[3] ? " ＿★＿ " : " ＿＿＿ ").join("")}${x[2]}`, o: x[1], a: x[3], why: `${x[0]}${x[1].join("")}${x[2]}`, vi: x[4] };
         else q = { type: "choice", q: x[0], o: x.slice(1, 5), a: 0, why: x[5] };
-        if (text) q.text = text;
+        if (p) Object.assign(q, { text: p.text, textVi: k === "doc-hieu" ? tr[i][0] : tr[i], vi: k === "doc-hieu" ? tr[i][1][j] : "" });
+        else if (tr) q.vi = tr[i];
         out[k].push({ id: `${k}:${plain(q.q)}`, make: () => q });
       };
       out[k] = [];
-      list.forEach(x => x.text ? x.q.forEach(y => add(y, x.text)) : add(x));
+      list.forEach((x, i) => x.text ? x.q.forEach((y, j) => add(y, i, x, j)) : add(x, i));
     }
     for (const [k, , , task] of PARTS) out[k] = (out[k] || []).map(x => ({ id: x.id, make: () => ({ id: x.id, ...x.make() }), part: k, task }));
     return out;

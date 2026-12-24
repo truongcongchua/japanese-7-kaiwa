@@ -41,3 +41,37 @@ N7.lessons["kaiwa-2"].quiz = {
     ["Bạn chỉ cách điền đơn xong, việc này không phải nấu ăn. Câu kết thúc hợp nhất:", "これで{終|お}わりだよ。", "これででき{上|あ}がりだよ。", "これがコツだよ。", "これが{隠|かく}し{味|あじ}だよ。", "でき{上|あ}がり chỉ dùng cho món ăn, đồ làm ra."]
   ]
 };
+
+// Bản dịch của từng câu quiz, đúng thứ tự ở trên. Chỉ hiện sau khi trả lời.
+N7.lessons["kaiwa-2"].quizVi = {
+  "chia": [
+    "Nấu cho đến khi rau mềm.",
+    "Cuối cùng cho muối vào là xong.",
+    "Bí quyết là đừng nấu thịt quá lâu đấy.",
+    "Lần tới tớ sẽ thử nấu ở nhà nhé.",
+    "Đập trứng rồi trộn đều.",
+    "Cắt hành tây thành cỡ dễ ăn nhé.",
+    "Đun sôi nước rồi cho mì vào."
+  ],
+  "ngu-phap": [
+    "Đầu tiên, cắt rau. Sau đó, xào.",
+    "Đầu tiên xào thịt. Tiếp theo, cho nước vào. Cuối cùng, cho muối vào.",
+    "Chiên cho đến khi vàng ruộm.",
+    "Chiên hai lần là bí quyết đấy.",
+    "Đây là bánh hôm qua tớ làm, cậu ăn thử giúp tớ nhé?",
+    "Rưới nước xốt lên là xong.",
+    "Cho dầu vào nồi này. Rồi sau đó xào thịt.",
+    "Xin hãy đợi đến khi ăn xong."
+  ],
+  "dap-lai": [
+    "Không có đâu. Tớ còn kém lắm.",
+    "Cảm ơn cậu! Tớ vui quá.",
+    "Ngon quá. Cậu nấu ăn giỏi nhỉ.",
+    "Cậu làm thế nào vậy?",
+    "Ra là vậy. Lần tới tớ sẽ làm thử nhé.",
+    "Thế này là xong rồi đấy."
+  ],
+  "doan-van": [
+    "A: Đây là món cà ri hôm qua tớ nấu, cậu ăn thử giúp tớ nhé?\nB: Ôi, ngon quá. Cậu nấu ăn giỏi nhỉ.\nA: Không có đâu. Dễ lắm.\nB: Cậu làm thế nào vậy?\nA: Đầu tiên, cắt thịt và rau rồi xào trong nồi này. Sau đó cho nước vào, nấu cho đến khi rau mềm.\nB: Ừ.\nA: Cuối cùng, cho cà ri vào là xong."
+  ]
+};

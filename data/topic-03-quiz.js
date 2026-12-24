@@ -85,3 +85,72 @@ N7.lessons["topic-3"].quiz = {
       ["{踊|おど}りに{出|で}たい{人|ひと}は、{何|なに}をしなければなりませんか。", "8{月|がつ}3{日|か}までに{電話|でんわ}する。", "8{月|がつ}10{日|か}に{小学校|しょうがっこう}へ{行|い}く。", "16{時|じ}までに{公園|こうえん}で{申|もう}し{込|こ}む。", "{何|なに}もしなくてもいい。", "Phải gọi điện đăng ký trước hạn 3/8."]] }
   ]
 };
+
+// Bản dịch của từng câu quiz, đúng thứ tự ở trên. Chỉ hiện sau khi trả lời.
+N7.lessons["topic-3"].quizVi = {
+  "van-canh": [
+    "Tòa nhà này nổi tiếng là biểu tượng của thị trấn.",
+    "Bác sĩ đang tìm hiểu nguyên nhân gây bệnh.",
+    "Thua trận bóng đá nên tôi rất tiếc.",
+    "Kể lại chuyện ngày xưa từ đời cha mẹ sang đời con.",
+    "Lần đầu đi nước ngoài một mình nên tôi rất lo.",
+    "Trang trí hoa trong phòng thì phòng sáng sủa hẳn lên.",
+    "Yamada đã đại diện cho lớp phát biểu chào mừng.",
+    "Mùa đông hay có dịch cảm nên hãy cẩn thận.",
+    "Cô ấy chơi piano giỏi.",
+    "Món ăn này có vị riêng mà nước khác không có.",
+    "Tôi biết ơn gia đình luôn giúp đỡ mình.",
+    "Tôi đã mua dụng cụ chặt cây về."
+  ],
+  "gan-nghia": [
+    "Rất đông người tập trung trước ga.",
+    "Bây giờ bài hát này đang thịnh hành.",
+    "Em trai cao hơn tôi nhiều.",
+    "Lễ hội được tổ chức vào tháng 8 hằng năm.",
+    "Ở Nhật, thông thường trường học bắt đầu vào tháng 4.",
+    "Hồi đó ít người có ô tô."
+  ],
+  "cach-dung": [
+    "Nguyên nhân vụ cháy là thuốc lá.",
+    "Hãy báo giờ họp cho Tanaka.",
+    "Núi Phú Sĩ là ngọn núi tiêu biểu của Nhật Bản.",
+    "Trận đấu hôm qua thua 1-3.",
+    "Thị trấn này có một lễ hội độc đáo."
+  ],
+  "chia": [
+    "Tôi đã giải thích dễ hiểu để trẻ em cũng hiểu rõ.",
+    "Tôi đã ra khỏi nhà sớm để không bị trễ.",
+    "Tôi đã đi ngủ sớm để sáng có thể dậy sớm.",
+    "Sở dĩ bà tôi lúc nào cũng khỏe là vì ngày nào bà cũng đi bộ.",
+    "Sở dĩ thua trận là vì luyện tập chưa đủ.",
+    "Lễ hội này được tổ chức ở Kyoto hằng năm.",
+    "Đền này được cho là cổ nhất Nhật Bản.",
+    "Lễ hội này được người dân thị trấn khởi xướng cách đây một nghìn năm.",
+    "Đây là điệu múa được truyền lại từ xưa.",
+    "Rất đông người vừa kéo xe kiệu vừa đi.",
+    "Tokyo dễ sống ở điểm tiện lợi."
+  ],
+  "ngu-phap": [
+    "Cô ấy đến Nhật với tư cách du học sinh.",
+    "Nakamura đã dự Olympic với tư cách vận động viên.",
+    "Sở dĩ hôm qua tôi nghỉ là vì bị sốt.",
+    "Sở dĩ rau đắt là vì trời không mưa.",
+    "Tôi đã đi taxi để không bị trễ.",
+    "Tôi đã nói to để người phía sau cũng nghe được.",
+    "Chiếc xe này tuyệt vời ở điểm ít tốn xăng.",
+    "Tùy nước mà phong tục khác nhau.",
+    "Cùng một món nhưng giá khác nhau tùy cửa hàng.",
+    "Người ta nói natto tốt cho sức khỏe.",
+    "Người ta nói ngôi chùa này được xây cách đây 700 năm.",
+    "Mori làm giáo viên thì tốt, nhưng làm cha mẹ thì có vấn đề.",
+    "Sở dĩ hôm qua tôi không đến là vì bận.",
+    "Tùy người mà vị yêu thích khác nhau."
+  ],
+  "doan-van": [
+    "Thị trấn của tôi có lễ hội pháo hoa mùa hè. Thị trấn này nổi tiếng là thị trấn pháo hoa. Người ta nói lễ hội bắt đầu từ 200 năm trước. Nghe nói ngày xưa, khi dịch bệnh lan ra ở thị trấn, mọi người đã bắn pháo hoa để bệnh biến mất.\nPháo hoa có màu sắc và hình dạng khác nhau tùy người làm. Sở dĩ tôi thích lễ hội này là vì mọi người trong thị trấn đều tụ họp."
+  ],
+  "doc-hieu": [
+    ["Ở Nhật, múa Bon được tổ chức ở các nơi. Vào đêm hè, mọi người tụ tập ở chỗ rộng và múa theo tiếng trống. Người ta nói vốn dĩ đây là một nghi lễ mang tính tôn giáo, múa cho người thân đã mất. Nhưng ngày nay, nó được yêu thích như một lễ hội để người dân trong vùng tụ họp vui vẻ. Cách múa khác nhau tùy nơi, nhưng đơn giản nên người mới đến lần đầu cũng có thể vừa nhìn vừa múa được ngay.",["Múa Bon vốn dĩ là nghi lễ như thế nào? → Nghi lễ dành cho người thân đã mất.","Về múa Bon ngày nay, điều nào đúng? → Người mới tham gia lần đầu cũng múa được."]],
+    ["【Lễ hội mùa hè thị trấn Midori】\nThời gian: thứ Bảy 10/8, 16:00–21:00\nĐịa điểm: công viên Midori (nếu mưa thì ở nhà thể thao trường tiểu học)\n16:00 kiệu của trẻ em, 18:00 múa, 20:00 pháo hoa (nếu mưa thì không có)\nAi muốn tham gia múa thì hãy gọi điện đăng ký trước hạn 3/8. Người chỉ xem thì không cần đăng ký.",["Nếu trời mưa thì lễ hội thế nào? → Tổ chức trong nhà thể thao, nhưng không có pháo hoa.","Người muốn tham gia múa phải làm gì? → Gọi điện chậm nhất ngày 3/8."]]
+  ]
+};

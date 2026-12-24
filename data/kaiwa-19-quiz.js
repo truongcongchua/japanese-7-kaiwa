@@ -43,3 +43,38 @@ N7.lessons["kaiwa-19"].quiz = {
     ["Trước lớp, bạn cho rằng Kyoto là hợp nhất cho chuyến đi:", "{旅行|りょこう}は、やはり{京都|きょうと}がいいのではないでしょうか。", "{旅行|りょこう}は、やっぱり{京都|きょうと}じゃない？", "{旅行|りょこう}は、{京都|きょうと}にしようよ。", "{旅行|りょこう}は、{京都|きょうと}しかないよ。", "Lịch sự: やはり～がいいのではないでしょうか."]
   ]
 };
+
+// Bản dịch của từng câu quiz, đúng thứ tự ở trên. Chỉ hiện sau khi trả lời.
+N7.lessons["kaiwa-19"].quizVi = {
+  "chia": [
+    "Đi thử quán cà phê mới không?",
+    "Kỳ nghỉ tới bơi ở biển đi.",
+    "Đi tàu thay vì xe buýt thì sao?",
+    "Tháng sau cùng nhau đi Kyoto đi ạ.",
+    "Mọi người cùng nhau nấu ăn thử không ạ?",
+    "Hay là tập trung ở nhà ga ạ?",
+    "Đâu phải món Nhật nào tớ cũng thích."
+  ],
+  "ngu-phap": [
+    "Quà thì bánh kẹo chẳng hạn, được không nhỉ?",
+    "Quà tặng thầy/cô thì hoa chẳng hạn, có được không ạ?",
+    "Chỗ đi du lịch thì Osaka thế nào?",
+    "Mọi người ơi, giờ tập trung là 9 giờ thì sao ạ?",
+    "Trời lạnh nên chỗ ngồi bên trong vẫn hơn chứ nhỉ?",
+    "Đâu phải quán rẻ nào cũng không ngon.",
+    "Mọi người ơi, về chuyện đồ ăn cho buổi tiệc, cho tôi xin chút thời gian được không ạ?",
+    "Vừa gần vừa rẻ nhỉ. Vậy chọn quán này đi.",
+    "Đông người nên phòng rộng thì tốt hơn chứ ạ?"
+  ],
+  "dap-lai": [
+    "Tiệc thì tổ chức vào Chủ nhật chẳng hạn, được không nhỉ?",
+    "Mọi người ơi, cùng nhau học nhóm thử không ạ?",
+    "Hay đấy. Nhưng hơi đắt thì phải?",
+    "Đúng là vậy nhỉ.",
+    "Vậy chốt thế này nhé!",
+    "Chuyến du lịch thì Kyoto vẫn là hợp nhất chứ ạ?"
+  ],
+  "doan-van": [
+    "Linh: Này, về chuyện du lịch của lớp ấy…\nTanaka: Ừ, đi đâu được nhỉ.\nLinh: Khách sạn trên núi thì sao? Vừa rẻ vừa có suối nước nóng đấy.\nTanaka: Hay đấy. Nhưng đi xe buýt 4 tiếng thì xa quá. Với lại đâu phải ai cũng khỏe.\nLinh: Vậy à. Thế thử tìm khách sạn gần biển không?\nTanaka: Ừ. Biển thì đi tàu có 1 tiếng thôi mà.\nLinh: Vậy chọn biển đi!"
+  ]
+};

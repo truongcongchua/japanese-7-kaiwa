@@ -18,3 +18,20 @@ N7.kaki = { 手に入れる: ["手に人れる", "毛に入れる", "手に込�
 
 // Cách đọc khác vẫn đúng của chữ, không được dùng làm lựa chọn sai.
 N7.also = { 空: ["す"], 入: ["い", "はい"], 行: ["ゆ", "い", "おこな"] };
+
+// Bản dịch cho câu ví dụ mà web không tự tách được từ bản dịch của cả đoạn. Lệnh kiểm tra báo khi thiếu.
+N7.dich = {
+  "歌は苦手なので…。": "Vì em hát kém ạ…",
+  "今、掃除中なんです。": "Bây giờ tôi đang dọn ạ.",
+  "今、若者に人気のあるコンビニは、いろいろなことをするのに非常に便利な場所になった。": "Ngày nay, cửa hàng tiện lợi được giới trẻ ưa chuộng đã trở thành nơi vô cùng tiện để làm nhiều việc.",
+  "それまでの祭りでは、人が祭りの道具を手に持ったり肩にのせたりして歩いていました。": "Ở các lễ hội trước đó, người ta cầm đồ lễ trên tay hoặc vác trên vai mà đi.",
+  "それで、祭りの規模がずっと大きくなりました。": "Nhờ vậy, quy mô lễ hội lớn hơn hẳn.",
+  "第二に、「祇園ばやし」という独特な音楽を使ったことです。": "Thứ hai là đã dùng loại nhạc riêng gọi là “Gion-bayashi”.",
+  "ふえやかね、たいこを使い、場面によってちがうリズムやメロディーを演奏しました。": "Người ta dùng sáo, chiêng, trống, chơi những nhịp điệu và giai điệu khác nhau tùy từng cảnh.",
+  "10メートルの龍を使う龍踊りが有名です。": "Màn múa rồng dùng con rồng dài 10 mét rất nổi tiếng.",
+  "でも、親しい友だちには、現金の代わりに手作りの物を贈りたいです。": "Nhưng với bạn thân, em muốn tặng đồ tự làm thay cho tiền mặt.",
+  "先週、リンさんはわたしに花束をくれました。": "Tuần trước, Linh đã tặng tôi bó hoa.",
+  "だが、それだけでは問題は解決しない。": "Nhưng chỉ như vậy thì vấn đề không được giải quyết.",
+  "本や雑誌やマンガは毎日出版されるし、どこへ行っても広告が目に入る。": "Sách, tạp chí, truyện tranh được xuất bản mỗi ngày, và đi đâu cũng thấy quảng cáo.",
+  "番組がどんな立場から作られているかも知るようにします。": "Cố gắng biết cả chương trình được làm từ lập trường nào."
+};

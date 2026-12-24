@@ -43,3 +43,38 @@ N7.lessons["kaiwa-22"].quiz = {
     ["Bạn mình đề nghị 「じゃ、そうしようか」 và bạn đồng ý:", "うん、そうしよう。", "うん、そうかもしれないけど。", "ううん、そうだね。", "はい、そうでした。", "Chốt và kết thúc: うん、そうしよう."]
   ]
 };
+
+// Bản dịch của từng câu quiz, đúng thứ tự ở trên. Chỉ hiện sau khi trả lời.
+N7.lessons["kaiwa-22"].quizVi = {
+  "chia": [
+    "Có hại cho sức khỏe nên cậu đừng hút thuốc thì hơn.",
+    "Nếu bị sốt thì tôi nghĩ nên đi ngủ sớm.",
+    "Nhà hàng đắt chưa chắc lúc nào cũng ngon đâu.",
+    "Nếu trời mưa thì hủy tiệc nướng nhỉ.",
+    "Lần tới chơi ở ngoài trời đi.",
+    "Trò chơi này có vẻ sẽ mất thời gian nhỉ.",
+    "Có lẽ là vậy, nhưng tớ hơi lo."
+  ],
+  "ngu-phap": [
+    "A: “Tàu nhanh hơn đấy.” B: “Đúng là vậy, nhưng xe buýt rẻ hơn.”",
+    "A: “Tôi nghĩ làm việc ở nhà thì tốt hơn.” B: “Có lẽ là vậy, nhưng nói chuyện ở công ty cũng quan trọng.”",
+    "Biển cũng được, nhưng tớ vẫn thích núi hơn.",
+    "Chưa chắc người Nhật nào cũng thích sushi đâu.",
+    "Đúng là sống một mình thì tự do, nhưng cũng có khi thấy cô đơn.",
+    "Đúng là ô tô tiện thật, nhưng ở gần ga thì không cần đâu.",
+    "Nên ăn sáng. Bởi vì ăn sáng thì sẽ khỏe khoắn.",
+    "Vừa chật vừa xa ga, thôi bỏ phòng này đi.",
+    "Tôi thấy thành phố cũng tốt, nhưng nông thôn vẫn yên tĩnh hơn."
+  ],
+  "dap-lai": [
+    "Đúng là vậy, nhưng hôm nay lạnh lắm.",
+    "Có lẽ là vậy, nhưng tôi không nghĩ thế.",
+    "Nên có đồng phục. Bởi vì đồng phục tiện lợi.",
+    "Đúng là có nhiều đồ tốt, nhưng chưa chắc lúc nào cũng tốt đâu.",
+    "Vậy lần này chơi bowling, lần sau nướng BBQ nhé?",
+    "Ừ, làm vậy đi."
+  ],
+  "doan-van": [
+    "Linh: Này, buổi ăn trưa của lớp, tớ nghĩ pizza thì hay…\nMori: Pizza cũng được, nhưng nấu cà ri vẫn vui hơn.\nLinh: Có lẽ là vậy, nhưng nấu thì mất thời gian đấy.\nMori: Đúng là vậy, nhưng nguyên liệu rẻ.\nLinh: Nhưng chưa chắc ở trường được dùng bếp lửa đâu.\nMori: Vậy à. Phải hỏi thầy/cô nhỉ. Thôi, lần này chọn pizza nhé?\nLinh: Ừ, làm vậy đi."
+  ]
+};

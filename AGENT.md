@@ -108,7 +108,7 @@ Trong lúc duyệt, câu nào vượt N3 hoặc quá dài để thuộc thì vi�
 
 1. Tạo `data/kaiwa-XX.js` (hai chữ số) và `data/kaiwa-XX-quiz.js` theo cấu trúc bên dưới.
 2. Thêm `<script>` của hai file vào `index.html`, trước `js/app.js`; file quiz đặt sau file bài và sau `data/quiz-kanji.js`.
-3. Thêm role card của bài vào `data/role-cards.js` cho phần bốc tình huống (`#/kaiwa/boc`): cặp đầu chép nguyên ロールカード A/B của sách (kèm tài liệu của thẻ), sau đó mỗi tình huống cuối bài một cặp tự soạn, đúng thứ tự và vai A/B của `situations`. Mỗi thẻ chỉ ghi điều vai đó biết, không viết sẵn câu trả lời.
+3. Thêm role card của bài vào `data/role-cards.js` cho phần bốc tình huống (`#/kaiwa/boc`): cặp đầu chép nguyên ロールカード A/B của sách (kèm tài liệu của thẻ), sau đó mỗi tình huống cuối bài một cặp tự soạn, đúng thứ tự và vai A/B của `situations`. Mỗi thẻ chỉ ghi điều vai đó biết, không viết sẵn câu trả lời. Phần thứ tư là bản dịch của 役割, 状況, すること, dịch **sát từng câu**, không tóm tắt; tài liệu kèm thẻ cũng có bản dịch từng dòng.
 4. Chạy `node tools/check-quiz.js kaiwa-<số bài>`, danh sách `loi` phải rỗng.
 5. Mở server `web` trong `.claude/launch.json` (cổng 5177), vào `#/kaiwa/<số bài>`, xem đủ 4 tab, bấm qua từng tình huống, kiểm tra console không có lỗi và furigana hiện đúng.
 
@@ -148,6 +148,8 @@ N7.lessons["kaiwa-4"] = {
 - **`[[ ]]`:** chỉ dùng trong `model`, để bật chế độ “Tự điền chỗ trống”.
 - **`scene`:** ghi vai, bối cảnh và thể văn, ví dụ “Học sinh nói với thầy. Thể lịch sự.”
 - **`faces`:** tùy chọn, ví dụ `"BA"` để đổi hình hai nhân vật.
+- **Bản dịch:** câu tiếng Nhật nào cũng phải có bản dịch sát, web gắn class `vi` để nút Nghĩa Việt ẩn hiện được. Tên nút, hướng dẫn, `scene`, `note` và giải thích ngữ pháp thì luôn hiện.
+- **`quizVi`:** đặt cuối file quiz, cùng khóa và cùng thứ tự với `quiz` (trừ `sap-xep`, đã có câu tiếng Việt). Mỗi câu một bản dịch của câu đã điền đáp án; `cach-dung` dịch câu đúng, `dap-lai` dịch câu đáp án; `doan-van` dịch cả đoạn; `doc-hieu` là `[dịch cả đoạn, ["câu hỏi → đáp án", …]]`. Chỉ hiện sau khi trả lời.
 - **`quiz`:** nằm ở file riêng `data/kaiwa-XX-quiz.js` (bắt buộc có), thêm `<script>` sau các file bài và `data/quiz-kanji.js`. Cấu trúc và nguyên tắc giống bảng ở Bước 4 của phần Quyển Topic. Quyển Kaiwa học để nói nên các dạng khác một chút:
 
 | Khóa | Dạng | Số câu |
@@ -285,11 +287,13 @@ exercises: [
   { title: "「{祇園祭|ぎおんまつり}」", vi: "Hướng dẫn", type: "read", items: [
     ["Một đoạn văn, có [[ngữ pháp gạch chân]]", "Bản dịch của đoạn"]] },
   { title: "「{祇園祭|ぎおんまつり}」を{読|よ}んで (1)", vi: "Đúng ghi ○, sai ghi ×", type: "tf", items: [
-    ["Câu tiếng Nhật", false, "Lời giải, được dùng furigana."]] },
+    ["Câu tiếng Nhật", false, "Lời giải, được dùng furigana.", "Bản dịch của câu"]] },
   { title: "{文|ぶん}を{完成|かんせい}させる", vi: "Hướng dẫn", type: "open", items: [
-    ["Đề có chỗ trống ＿＿＿＿", "Đáp án tiếng Nhật", "Dịch hoặc giải thích."]] }
+    ["Đề có chỗ trống ＿＿＿＿", "Đáp án tiếng Nhật", "Bản dịch sát của đáp án", "Bản dịch của đề, chỗ trống ghi …"]] }
 ]
 ```
+
+Quiz của Topic cũng có `quizVi` như quyển Kaiwa. Câu ví dụ web tự lấy từ đoạn văn mà không ghép được bản dịch thì lệnh kiểm tra báo, bổ sung vào `N7.dich` trong `data/quiz-kanji.js`.
 
 Các chỗ web **không** đổi `{漢字|かんじ}` thành furigana, nên chỉ viết tiếng Việt hoặc kana: `goal`, `vi` của bài tập, phần thứ ba của câu `open`, `hint` của câu `fill`, nghĩa của từ trong `vocab`.
 

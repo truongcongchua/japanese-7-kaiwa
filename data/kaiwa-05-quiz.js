@@ -42,3 +42,38 @@ N7.lessons["kaiwa-5"].quiz = {
     ["Bạn mình thất tình đang buồn. Rủ đi đâu đó cho khuây khỏa:", "{気晴|きば}らしに、{海|うみ}に{行|い}かない？", "いつまでも{海|うみ}に{行|い}ったってしょうがないよ。", "{海|うみ}に{行|い}くことないよ。", "{海|うみ}で{振|ふ}られたの？", "{気晴|きば}らしに～ない？"]
   ]
 };
+
+// Bản dịch của từng câu quiz, đúng thứ tự ở trên. Chỉ hiện sau khi trả lời.
+N7.lessons["kaiwa-5"].quizVi = {
+  "chia": [
+    "Chuyện đó không cần bận tâm đâu.",
+    "Xin lỗi đàng hoàng thì người ta sẽ hiểu cho thôi.",
+    "Như tớ đây còn trượt không biết bao nhiêu lần rồi.",
+    "Cậu có cố ý làm hỏng đâu nên không sao đâu.",
+    "Cứ khóc mãi cũng chẳng ích gì đâu.",
+    "Tớ bị bạn gái chia tay nên đang buồn.",
+    "Lần sau cố gắng là được mà."
+  ],
+  "ngu-phap": [
+    "Chuyện đó không cần bận tâm đâu.",
+    "Cậu có cố ý làm xước đâu nên không sao đâu.",
+    "Thất bại thì ai mà chẳng có.",
+    "Như tớ đây còn thất bại không biết bao nhiêu lần rồi.",
+    "Cứ rầu rĩ mãi cũng chẳng ích gì đâu.",
+    "Đi nhậu cho khuây khỏa không?",
+    "Tớ hiểu mà, cảm giác của Minh.",
+    "Thi cử có gì to tát đâu.",
+    "Vui lên đi. Lần sau cố gắng là được mà."
+  ],
+  "dap-lai": [
+    "Vất vả cho cậu quá nhỉ.",
+    "Lần sau cố gắng là được mà.",
+    "Cậu có cố ý đâu, nên xin lỗi thì người ta sẽ hiểu cho thôi.",
+    "Cảm ơn cậu. Tớ thấy nhẹ lòng rồi.",
+    "Sao thế? Trông cậu không vui.",
+    "Đi biển cho khuây khỏa không?"
+  ],
+  "doan-van": [
+    "A: Sao thế? Trông cậu không vui.\nB: Thật ra tớ trượt phỏng vấn làm thêm rồi.\nA: Vậy à. Tiếc quá nhỉ.\nB: Ừ. Tớ căng thẳng nên không nói được trôi chảy.\nA: Tớ hiểu mà, cảm giác của B. Nhưng không cần bận tâm đâu. Như tớ đây còn trượt tới 5 lần.\nB: Ơ, thật à?\nA: Ừ. Nên vui lên đi. Đi karaoke cho khuây khỏa không?\nB: Cảm ơn cậu. Tớ thấy nhẹ lòng rồi."
+  ]
+};

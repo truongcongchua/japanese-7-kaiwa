@@ -90,3 +90,73 @@ N7.lessons["topic-2"].quiz = {
       ["{今年|ことし}からインターネットで{買|か}うようになった{理由|りゆう}は{何|なん}ですか。", "{忙|いそが}しくて{店|みせ}に{行|い}けないから", "{店|みせ}がなくなったから", "{服|ふく}が{好|す}きになったから", "{友|とも}だちに{聞|き}いたから", "{仕事|しごと}が{忙|いそが}しくなったために."]] }
   ]
 };
+
+// Bản dịch của từng câu quiz, đúng thứ tự ở trên. Chỉ hiện sau khi trả lời.
+N7.lessons["topic-2"].quizVi = {
+  "van-canh": [
+    "Cửa hàng này mở cửa từ 10 giờ sáng đến 8 giờ tối.",
+    "Cửa hàng này có khoảng 50 loại bánh mì.",
+    "Ở cửa hàng không dùng được thẻ thì trả bằng tiền mặt.",
+    "Tháng sau tôi chuyển nhà đến Osaka.",
+    "Tôi gọi pizza, 30 phút là họ giao đến tận nhà.",
+    "Bài hát này rất được giới trẻ yêu thích.",
+    "Cách nghĩ của cha mẹ ảnh hưởng đến con cái.",
+    "Tôi đã trải qua một ngày vui vẻ ở biển với bạn bè.",
+    "Mưa bắt đầu nặng hạt rồi, về sớm thôi.",
+    "Mỗi ngày có nhiều người sử dụng nhà ga này.",
+    "Tôi đã đọc email nhưng không hiểu rõ nội dung.",
+    "Cửa hàng này có ở khắp Nhật Bản, từ Hokkaido đến Okinawa."
+  ],
+  "gan-nghia": [
+    "Thị trấn này vô cùng yên tĩnh.",
+    "Cuối cùng tôi cũng có được cuốn sách mình muốn.",
+    "Hôm nay tôi làm việc ở nhà.",
+    "Số cửa hàng đang tăng nhanh liên tục.",
+    "Bộ đồ này hiện đang là mốt.",
+    "Kỳ thi sẽ tổ chức vào tuần sau."
+  ],
+  "cach-dung": [
+    "Tôi đã đặt phòng khách sạn qua điện thoại.",
+    "Tối qua mưa rất to.",
+    "Có thể sử dụng thư viện miễn phí.",
+    "Công viên này có nhiều loại hoa.",
+    "Tàu ngừng chạy do ảnh hưởng của bão."
+  ],
+  "chia": [
+    "Vì bị cảm nên tôi đã nghỉ học.",
+    "Vì ghi nhầm địa chỉ nên thư không đến nơi.",
+    "Vì phòng này yên tĩnh nên tôi đã ngủ ngon.",
+    "Đêm xuống, trời lạnh dần.",
+    "Từ nay về sau người nước ngoài chắc sẽ còn tăng.",
+    "Dáng vẻ thị trấn đã thay đổi từng chút một.",
+    "Đi đến ga mất 20 phút.",
+    "Ở cửa hàng tiện lợi thì lúc nào cũng mua được cơm hộp.",
+    "Cửa hàng này dùng được thẻ nên tiện.",
+    "Tòa nhà này được xây cách đây 100 năm.",
+    "Không cần mà tôi vẫn lỡ mua bánh kẹo."
+  ],
+  "ngu-phap": [
+    "Cây kéo này dùng để cắt giấy.",
+    "Phòng này yên tĩnh, vừa đẹp để đọc sách.",
+    "Phí vào cửa là 500 yên một người, bất kể tuổi tác.",
+    "Trên Internet thì có thể mua sắm bất kể giờ giấc.",
+    "Vì tuyết nên máy bay không bay.",
+    "Vì bố bị bệnh nên tôi đã bỏ chuyến du lịch.",
+    "Xuân đến, trời đã ấm dần lên.",
+    "Du học sinh đã tăng lên. Từ nay về sau chắc sẽ còn tăng.",
+    "Vấn đề này từ nay về sau chắc sẽ còn lớn hơn nữa.",
+    "Biểu đồ này thể hiện sự thay đổi dân số.",
+    "Nam là 40%. Trong khi đó, nữ là 35%.",
+    "Thử so sánh hai cửa hàng này thì cửa hàng trước ga rẻ hơn.",
+    "Từ biểu đồ này có thể biết rằng số người đọc sách đang giảm.",
+    "Công việc này ai cũng làm được, bất kể kinh nghiệm.",
+    "Vì quên lời hứa nên tôi đã làm bạn giận."
+  ],
+  "doan-van": [
+    "Tôi hay dùng cửa hàng tiện lợi. Vì nó gần nhà và tiện để mua bữa sáng. Cửa hàng tiện lợi mở 24 giờ nên có thể mua sắm bất kể giờ giấc. Gần đây các dịch vụ mới cũng tăng dần.\nTuần trước tàu ngừng chạy vì bão, tôi không đi được đến siêu thị, nhưng đã mua được đồ ăn ở cửa hàng tiện lợi gần nhà. Từ nay về sau, cửa hàng tiện lợi chắc sẽ còn tiện hơn nữa."
+  ],
+  "doc-hieu": [
+    ["【Thông báo của siêu thị Sakura】\nGiờ mở cửa: thứ Hai đến thứ Bảy 9:00–21:00 / Chủ nhật 10:00–19:00\nDịch vụ giao hàng: miễn phí khi mua từ 3.000 yên. Dưới 3.000 yên thì mất 300 yên.\nĐăng ký trước 3 giờ chiều thì giao trong ngày. Sau 3 giờ thì hôm sau mới giao.",["Nếu đến cửa hàng này lúc 8 giờ tối Chủ nhật thì sao? → Cửa hàng đã đóng cửa.","Mua 2.000 yên và nhờ giao hàng thì phí giao là bao nhiêu? → 300 yên.","Nếu nhờ giao hàng lúc 5 giờ chiều thì khi nào hàng đến? → Ngày hôm sau."]],
+    ["Đến năm ngoái, tôi luôn mua quần áo ở cửa hàng. Vì không mặc thử thì không biết cỡ. Nhưng vì công việc bận rộn hơn nên tôi không còn thời gian đi cửa hàng. Vì vậy, từ năm nay tôi bắt đầu mua qua Internet. Khi cỡ không vừa thì có thể trả lại nên tôi không lo. Nửa đêm cũng đặt hàng được, rất tiện, nhưng vấn đề là tôi hay lỡ mua quá nhiều.",["Vì sao đến năm ngoái người viết mua quần áo ở cửa hàng? → Vì muốn mặc thử để biết cỡ.","“Vấn đề” là chuyện gì? → Lỡ mua nhiều hơn mức cần.","Lý do từ năm nay bắt đầu mua qua Internet là gì? → Vì bận, không đi cửa hàng được."]]
+  ]
+};

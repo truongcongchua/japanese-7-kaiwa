@@ -43,3 +43,38 @@ N7.lessons["kaiwa-16"].quiz = {
     ["Đã nộp tiền mà vẫn bị đòi. Bạn hỏi lý do lịch sự:", "もう{払|はら}ったんですけど、どうしてなんでしょうか。", "もう{払|はら}ったのに、なんで？", "まだ{払|はら}っていないんですけど、いいですか。", "もう{払|はら}わなくてもいいよね。", "Hỏi lý do nhẹ nhàng: どうしてなんでしょうか."]
   ]
 };
+
+// Bản dịch của từng câu quiz, đúng thứ tự ở trên. Chỉ hiện sau khi trả lời.
+N7.lessons["kaiwa-16"].quizVi = {
+  "chia": [
+    "Trứng tôi mua ở đây bị vỡ ạ…",
+    "Tôi đã đặt chỗ qua điện thoại rồi, vậy tình hình thế nào ạ?",
+    "Đêm nào cũng ồn thì khổ cho tôi, giải quyết giúp được không ạ?",
+    "Tôi đã trả tiền rồi mà hàng vẫn chưa đến ạ.",
+    "Tôi muốn về rồi nên làm nhanh giúp được không ạ?",
+    "Hàng mới chỉ đến có một món ạ…",
+    "Xin lỗi, đổi phòng giúp tôi được không ạ?"
+  ],
+  "ngu-phap": [
+    "Xin lỗi, không phải cà phê mà là hồng trà ạ…",
+    "Tôi đã đặt chỗ cho 5 người vậy mà chỉ có ba chỗ ngồi.",
+    "Nước mới có hai cốc ra thôi ạ.",
+    "Ban đêm ồn thì khổ cho tôi, giải quyết giúp được không ạ?",
+    "Tuần trước tôi đã đặt hàng rồi, vậy tình hình thế nào ạ?",
+    "Cước phí cao hơn tháng trước tới 5.000 yên. Tại sao vậy ạ?",
+    "Xin lỗi, súp hơi nguội ạ…",
+    "Phòng này điều hòa không chạy ạ. Giải quyết giúp tôi được không ạ?",
+    "Đây là ramen muối nhỉ. Tôi gọi không phải muối mà là miso ạ…"
+  ],
+  "dap-lai": [
+    "Xin lỗi, không phải hai mà là ba ạ…",
+    "Xin lỗi, gà xiên nướng vẫn chưa ra ạ…",
+    "Tuần trước tôi đã đặt rồi, vậy tình hình thế nào ạ?",
+    "Vậy nhờ anh/chị ạ.",
+    "Không ngủ được thì khổ cho tôi, giải quyết giúp được không ạ?",
+    "Tôi đã trả tiền rồi, tại sao lại vậy ạ?"
+  ],
+  "doan-van": [
+    "Hà: Xin lỗi, cho tôi hỏi.\nNhân viên: Vâng, có chuyện gì ạ?\nHà: Tôi đã gọi cà ri rồi mà vẫn chưa ra đủ ạ…\nNhân viên: Ơ, cà ri thì tôi đã mang ra hai phần rồi ạ…\nHà: Không phải hai mà là ba ạ. Hơn nữa, salad cũng mới có một phần ra thôi.\nNhân viên: Tôi rất xin lỗi. Tôi sẽ kiểm tra ngay ạ.\nHà: Phim sắp chiếu rồi nên mang ra nhanh giúp tôi được không ạ?\nNhân viên: Vâng, xin quý khách đợi một chút ạ.\nHà: Vậy nhờ anh/chị ạ."
+  ]
+};

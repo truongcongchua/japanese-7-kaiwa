@@ -13,7 +13,8 @@ const cardErrors = (id, L) => {
   const list = N7.cards[id] || [], loi = [];
   if (list.length !== L.situations.length + 1) loi.push(`role card: có ${list.length} cặp, cần ${L.situations.length + 1}`);
   for (const pair of list) for (const c of pair) {
-    if (pair.length !== 2 || c.length < 4 || c.slice(0, 4).some(t => !t)) loi.push("role card thiếu phần: " + c[0]);
+    if (pair.length !== 2 || c.length < 4 || c.slice(0, 3).some(t => !t)) loi.push("role card thiếu phần: " + c[0]);
+    if (c[3].filter(Boolean).length !== 3 || (c[4] && !(c[4][2] && c[4][3].length === c[4][1].length))) loi.push("role card thiếu bản dịch: " + c[1]);
     for (const t of c.flat(2)) if (/[\u4e00-\u9fff]/.test(t.replace(/\{[^|{}]+\|[^{}]+\}/g, ""))) loi.push("thiếu furigana: " + t);
   }
   return loi;
@@ -27,6 +28,8 @@ for (const id of pick.length ? pick : Object.keys(N7.lessons)) {
     else if (x && typeof x === "object") for (const i in x) if (!(x.type === "fill" && i === "a")) go(x[i]);
   };
   for (const k in L) if (k !== "quiz") go(L[k]);
+  for (const e of L.exercises || []) if (e.type !== "read") for (const i of e.items) if (!i[2] || !i[3]) loi.push("bài tập thiếu bản dịch: " + i[0]);
+  for (const k in L.quizVi) if (L.quizVi[k].length !== L.quiz[k].length) loi.push(`quizVi ${k}: có ${L.quizVi[k].length}, cần ${L.quiz[k].length}`);
   if (Array.isArray(L.quiz)) { console.log(id, "quiz kiểu cũ:", L.quiz.length, loi); continue; }
   for (const k in L.quiz) for (const x of L.quiz[k]) go(k === "chia" ? [x[0], x[1], x[3]] : x);
   const bank = parseBank(L), so = {};
@@ -35,6 +38,8 @@ for (const id of pick.length ? pick : Object.keys(N7.lessons)) {
     for (const x of bank[k]) for (let r = 0; r < 20; r++) {
       const q = x.make();
       if (!q.q || !q.why || (q.type === "choice" && (q.o.length !== 4 || q.o.includes(undefined) || new Set(q.o.map(plain)).size !== 4))) { loi.push(`${k}: ${plain(q.q || x.id)} → ${(q.o || []).join(" / ")}`); break; }
+      if (!r && q.type !== "order" && !(k === "doan-van" ? q.textVi : k === "doc-hieu" ? q.vi && q.textVi : q.vi)) loi.push(`thiếu bản dịch: ${x.id}`);
+      if (!r && /^[dv]:/.test(x.id) && q.why.includes("<br>") !== q.vi.includes("<br>")) loi.push(`thiếu bản dịch câu ví dụ (N7.dich): ${plain(q.why)}`);
       if (full && !r) console.log(k, "|", plain(q.q), "|", (q.o || q.a).map(plain).join(" / "));
     }
   }

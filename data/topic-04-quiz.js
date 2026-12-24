@@ -87,3 +87,73 @@ N7.lessons["topic-4"].quiz = {
       ["{今年|ことし}のプレゼントは、どうなりましたか。", "{妹|いもうと}がよく{使|つか}っている。", "{妹|いもうと}が{一度|いちど}も{使|つか}っていない。", "{妹|いもうと}が{友|とも}だちにあげた。", "{妹|いもうと}がまだもらっていない。", "{毎日|まいにち}{使|つか}っている."]] }
   ]
 };
+
+// Bản dịch của từng câu quiz, đúng thứ tự ở trên. Chỉ hiện sau khi trả lời.
+N7.lessons["topic-4"].quizVi = {
+  "van-canh": [
+    "Tôi mượn sách của bạn nên đã tặng bánh kẹo để cảm ơn.",
+    "Tôi đã đi thăm người bạn đang nằm viện.",
+    "Tôi đã mua sô-cô-la về làm quà chuyến du lịch Hokkaido.",
+    "Vào năm mới, tôi đã lì xì cho bọn trẻ.",
+    "Tôi gói quyển sách bằng giấy đẹp rồi gắn nơ.",
+    "Có đồ của mẹ gửi từ quê nhà đến.",
+    "Đột nhiên có tiếng động lớn làm tôi giật mình.",
+    "Ở Nhật có phong tục cởi giày khi vào nhà.",
+    "Tôi được tặng một bó hoa đỏ và hoa trắng.",
+    "Tôi tốt nghiệp cấp ba rồi vào đại học.",
+    "Ngân sách mua quà là khoảng 3.000 yên. Tôi không mua được món đắt hơn thế.",
+    "Mùa xuân là mùa nhiều hoa nở."
+  ],
+  "gan-nghia": [
+    "Yamada là bạn thân của tôi.",
+    "Cái cặp này là do mẹ tôi tự làm.",
+    "Tôi đã tặng hoa cho thầy/cô.",
+    "Nghe chuyện đó, tôi đã ngạc nhiên.",
+    "Tôi giữ gìn chiếc đồng hồ được bố tặng.",
+    "Ở Nhật, tôi đã được Mori giúp đỡ."
+  ],
+  "cach-dung": [
+    "Hôm qua thư của bạn đã đến.",
+    "Đọc sách trước khi ngủ là thói quen của tôi.",
+    "Tôi đã đưa giấy tờ cho người ở quầy tiếp tân.",
+    "Tôi biết ơn người bạn đã giúp mình.",
+    "Hãy chọn màu bạn thích trong ba màu."
+  ],
+  "chia": [
+    "Bạn tôi đã đưa tôi đến ga.",
+    "Tôi được anh trai sửa xe đạp cho.",
+    "Em đã được thầy/cô xem bài văn giúp.",
+    "Tôi giữ lệ mỗi ngày đi bộ 30 phút.",
+    "Tôi giữ lệ không ăn gì từ 10 giờ tối.",
+    "Càng luyện tập càng giỏi lên.",
+    "Quyển sách này càng đọc càng hay.",
+    "Càng gần ga thì tiền nhà càng cao.",
+    "Thay vì đi du lịch, tôi đã mua máy tính mới.",
+    "Không phải người Nhật nào cũng thích sushi.",
+    "Món bánh này được người nước nào cũng thích."
+  ],
+  "ngu-phap": [
+    "Chị gái đã cho tôi chiếc máy ảnh cũ.",
+    "Tôi đã tặng em gái con búp bê.",
+    "Giám đốc đã tặng tôi cây bút.",
+    "Em đã được thầy/cô tặng quyển sách.",
+    "Tôi không biết đường nên đã nhờ người ở ga chỉ cho.",
+    "Người bên cạnh đã xách đồ giúp tôi.",
+    "Tôi đã tặng bạn bộ đĩa mừng đám cưới.",
+    "Để cảm ơn vì được giúp, tôi đã đãi bữa trưa.",
+    "Vì sức khỏe, tôi giữ lệ sáng nào cũng chạy bộ.",
+    "Tôi đã uống trà thay cho cà phê.",
+    "Dù sống ở Nhật lâu, chưa chắc đã giỏi tiếng Nhật.",
+    "Đồ rẻ không phải lúc nào cũng dở.",
+    "Phòng càng rộng càng tốt.",
+    "Càng nghĩ càng không hiểu.",
+    "Bố đã mua đồng hồ cho tôi."
+  ],
+  "doan-van": [
+    "Tháng trước tôi tròn hai mươi tuổi. Vào sinh nhật, bạn bè đã tụ họp mở tiệc cho tôi. Có thư của mẹ gửi đến. Năm nào mẹ cũng giữ lệ viết một bức thư dài thay cho quà. Càng đọc tôi càng hiểu rõ tấm lòng của mẹ.\nKhông phải chỉ đồ đắt tiền mới là quà tốt. Tôi muốn giữ gìn bức thư này mãi."
+  ],
+  "doc-hieu": [
+    ["Gửi Linh\nBạn có khỏe không? Cảm ơn bạn tuần trước đã giúp tôi chuyển nhà. Nếu không có bạn thì một ngày đã không xong. Để cảm ơn, tôi gửi bạn trà của nước tôi. Thường thì uống với nước nóng, nhưng mùa hè để lạnh cũng ngon. Tháng sau tôi mở tiệc ở phòng mới. Khi đó bạn cứ đến, đừng mang theo gì nhé.\nAnna",["Vì sao Anna gửi trà? → Vì đã được giúp chuyển nhà.","Anna nói gì về buổi tiệc? → Không cần quà."]],
+    ["Năm nào tôi cũng đau đầu không biết tặng gì vào sinh nhật em gái. Năm ngoái tôi tặng quần áo nhưng em không mặc lần nào. Nghe nói đó không phải màu em thích. Vì vậy năm nay tôi hỏi trước em muốn gì rồi cùng đi đến cửa hàng. Ngày nào em cũng dùng cái cặp tự mình chọn. Tôi không được thấy vẻ mặt ngạc nhiên khi em mở hộp, nhưng tôi thấy cách này cũng hay.",["Vì sao em gái không mặc bộ quần áo? → Vì không thích màu đó.","“Cách này” là cách như thế nào? → Hỏi món em muốn rồi cùng đi mua.","Món quà năm nay thế nào? → Em gái dùng thường xuyên."]]
+  ]
+};

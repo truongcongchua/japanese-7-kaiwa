@@ -42,3 +42,38 @@ N7.lessons["kaiwa-8"].quiz = {
     ["Bạn mình bị sốt cao. Bạn khuyên:", "{早|はや}く{内科|ないか}に{行|い}ったほうがいいよ。", "{早|はや}く{熱|ねつ}を{出|だ}したほうがいいよ。", "{早|はや}く{学校|がっこう}に{行|い}ったほうがいいよ。", "{早|はや}く{走|はし}ったほうがいいよ。", "V-た＋ほうがいいよ."]
   ]
 };
+
+// Bản dịch của từng câu quiz, đúng thứ tự ở trên. Chỉ hiện sau khi trả lời.
+N7.lessons["kaiwa-8"].quizVi = {
+  "chia": [
+    "Cậu nên đi bệnh viện sớm đi.",
+    "Từ hôm qua tôi cứ sốt lên rồi lại hạ, mệt lắm ạ.",
+    "Cứ uống đồ lạnh là răng tôi đau ạ.",
+    "Hãy hít vào thở ra từ từ.",
+    "Hãy nhỏ thuốc mắt một ngày 3 lần.",
+    "Ngón áp út tay phải của tôi đau, không gập được ạ.",
+    "Lưng tôi đau nên ban đêm không ngủ được ạ."
+  ],
+  "ngu-phap": [
+    "Từ khoảng một tuần trước tôi thấy buồn nôn ạ.",
+    "Tôi cứ lúc tiêu chảy lúc táo bón, bụng không ổn ạ.",
+    "Dạ dày tôi không ổn có phải là do thuốc không ạ?",
+    "Răng tôi đau nhức nhối ạ.",
+    "Tôi ớn lạnh, người cứ rùng mình ạ.",
+    "Tôi bị sốt, đứng lên là thấy choáng váng ạ.",
+    "Chỗ bị bỏng cứ rát rát ạ.",
+    "Cảm và đau dạ dày có liên quan gì với nhau không ạ?",
+    "Tôi ho mãi không dứt. Có phải là cảm không ạ?"
+  ],
+  "dap-lai": [
+    "Tôi bị đau họng và ho ạ.",
+    "Từ 2, 3 ngày trước ạ.",
+    "Khoa da liễu.",
+    "Có phải tôi bị gãy xương không ạ?",
+    "Hãy nằm sấp xuống.",
+    "Cậu nên đi khám khoa nội sớm đi."
+  ],
+  "doan-van": [
+    "Bác sĩ: Anh/chị bị sao vậy?\nLinh: Từ hôm qua tôi bị đau bụng ạ.\nBác sĩ: Có sốt không?\nLinh: Khoảng 37 độ ạ. Tôi ớn lạnh, người cứ rùng mình ạ.\nBác sĩ: Vậy để tôi khám, anh/chị nằm xuống đây.\nLinh: Vâng. Bác sĩ ơi, có phải do món cá hôm qua tôi ăn không ạ?\nBác sĩ: Có thể là vậy. Tôi sẽ kê thuốc, anh/chị theo dõi thêm nhé.\nLinh: Tôi hiểu rồi. Cảm ơn bác sĩ ạ.\nBác sĩ: Giữ gìn sức khỏe nhé."
+  ]
+};

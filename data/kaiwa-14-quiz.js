@@ -41,3 +41,37 @@ N7.lessons["kaiwa-14"].quiz = {
     ["Bạn đi vệ sinh nên bị ghi vắng. Giải thích:", "そのとき、トイレに{行|い}っていたんです。すぐ{戻|もど}りました。", "トイレに{行|い}ってもいいですか。", "{欠席|けっせき}してもいいでしょうか。", "{出席|しゅっせき}を{取|と}りました。", "Giải thích hoàn cảnh: ～ていたんです."]
   ]
 };
+
+// Bản dịch của từng câu quiz, đúng thứ tự ở trên. Chỉ hiện sau khi trả lời.
+N7.lessons["kaiwa-14"].quizVi = {
+  "chia": [
+    "Thầy/cô xem lại giúp em một lần nữa được không ạ?",
+    "Chỉ vì không ghi tên mà em bị trừ 5 điểm ạ…",
+    "Em đã nộp bài tập rồi mà…",
+    "Em muốn nhờ thầy/cô sửa điểm ạ…",
+    "Đáp án này chẳng phải là đúng sao ạ?",
+    "Em bị bảo là chưa nộp ạ…",
+    "Tên em bị sai ạ…"
+  ],
+  "ngu-phap": [
+    "Tổng điểm đang ghi là 79, nhưng em nghĩ hình như phải là 83 điểm ạ…",
+    "Em nghĩ đây hình như là chữ Hán “vấn” ạ…",
+    "Em đã nộp rồi mà lại bị bảo là chưa nộp.",
+    "Chỉ đi trễ vài phút mà em bị tính là vắng mặt.",
+    "Chỉ là chữ xấu thôi, chẳng phải đáp án vẫn đúng sao ạ?",
+    "Thưa thầy/cô, về chuyện bài kiểm tra ạ…",
+    "Em xin lỗi, thầy/cô kiểm tra lại giúp em được không ạ?",
+    "Em muốn nhờ sửa tên trong danh sách lớp ạ…",
+    "Em đã nộp bài tập rồi mà…"
+  ],
+  "dap-lai": [
+    "Thầy/cô sửa điểm giúp em được không ạ?",
+    "Thưa thầy/cô, về chuyện điểm bài kiểm tra ạ…",
+    "Em đã để trên bàn hôm thứ Sáu ạ…",
+    "Không sao ạ, em cảm ơn thầy/cô. Nhờ thầy/cô giúp em ạ.",
+    "Lúc đó em đi vệ sinh ạ. Em đã quay lại ngay."
+  ],
+  "doan-van": [
+    "Hà: Thưa thầy/cô, về chuyện bài kiểm tra chữ Hán ạ…\nThầy/cô: Ừ, chuyện gì vậy?\nHà: Câu 3 bị chấm là sai, nhưng chẳng phải đáp án vẫn đúng sao ạ?\nThầy/cô: Cho thầy/cô xem nào. …À, thầy/cô không đọc rõ chữ.\nHà: Chỉ là chữ em xấu thôi, em nghĩ đáp án đúng ạ… Em xin lỗi, thầy/cô xem lại giúp em một lần nữa được không ạ?\nThầy/cô: Ừ nhỉ. Vậy cho là đúng nhé. Lần sau viết cẩn thận nhé.\nHà: Vâng, em sẽ chú ý ạ."
+  ]
+};

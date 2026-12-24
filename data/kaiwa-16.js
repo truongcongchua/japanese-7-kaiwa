@@ -2,7 +2,7 @@ N7.lessons["kaiwa-16"] = {
   goal: "Biết phàn nàn lịch sự khi quán làm nhầm món, và khi gặp chuyện không ổn ở những nơi khác.",
   vocab: [
     // Phàn nàn
-    ["{苦情|くじょう}", "lời phàn nàn (~を{言|い}う: phàn nàn)"], ["{注文|ちゅうもん}", "việc gọi món, đặt hàng"], ["{間違|まちが}い", "nhầm lẫn, chỗ sai"], ["{違|ちが}う", "khác, không đúng"], ["{頼|たの}む", "gọi (món), nhờ"], ["{確認|かくにん}する", "kiểm tra lại, xác nhận"], ["{困|こま}る", "khó xử, phiền"], ["{何|なん}とかする", "tìm cách giải quyết"], ["おかしい", "lạ, không đúng"], ["{念|ねん}を{押|お}す", "nhắc lại cho chắc"],
+    ["{苦情|くじょう}", "lời phàn nàn (～をいう: phàn nàn)"], ["{注文|ちゅうもん}", "việc gọi món, đặt hàng"], ["{間違|まちが}い", "nhầm lẫn, chỗ sai"], ["{違|ちが}う", "khác, không đúng"], ["{頼|たの}む", "gọi (món), nhờ"], ["{確認|かくにん}する", "kiểm tra lại, xác nhận"], ["{困|こま}る", "khó xử, phiền"], ["{何|なん}とかする", "tìm cách giải quyết"], ["おかしい", "lạ, không đúng"], ["{念|ねん}を{押|お}す", "nhắc lại cho chắc"],
     // Ở quán nhậu
     ["{居酒屋|いざかや}", "quán nhậu kiểu Nhật"], ["{店員|てんいん}", "nhân viên cửa hàng"], ["お{客様|きゃくさま}", "quý khách"], ["{親睦会|しんぼくかい}", "buổi giao lưu cho thân nhau"], ["{幹事|かんじ}", "người đứng ra tổ chức"], ["{注文票|ちゅうもんひょう}", "phiếu gọi món"], ["{控|ひか}え", "bản lưu, liên giữ lại"], ["{済|す}み", "đã xong"], ["{数|かず}", "số lượng"], ["{運|はこ}ぶ", "mang ra, chuyển"], ["{込|こ}む", "đông"], ["{雰囲気|ふんいき}", "không khí"], ["{割引券|わりびきけん}", "phiếu giảm giá"], ["{少々|しょうしょう}お{待|ま}ちください", "xin vui lòng chờ một chút"], ["お{待|ま}たせしました", "xin lỗi đã để quý khách chờ"],
     // Món ăn trong phiếu

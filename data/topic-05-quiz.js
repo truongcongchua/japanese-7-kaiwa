@@ -88,3 +88,74 @@ N7.lessons["topic-5"].quiz = {
       ["この{講座|こうざ}で{何|なに}をしますか。", "{記事|きじ}を{比|くら}べて、{情報|じょうほう}を{選|えら}ぶ{練習|れんしゅう}", "{新聞|しんぶん}の{記事|きじ}を{書|か}く{練習|れんしゅう}", "パソコンの{使|つか}い{方|かた}の{練習|れんしゅう}", "ニュースを{読|よ}む{声|こえ}の{練習|れんしゅう}", "Mục {内容|ないよう}: so sánh bài báo để chọn thông tin đúng."]] }
   ]
 };
+
+// Bản dịch của từng câu quiz, đúng thứ tự ở trên. Chỉ hiện sau khi trả lời.
+N7.lessons["topic-5"].quizVi = {
+  "van-canh": [
+    "Hãy cùng nghĩ cách giải quyết vấn đề này.",
+    "Trong nhà ga có dán quảng cáo nước ép mới.",
+    "Cánh cửa này tự động mở khi có người đứng trước.",
+    "Điểm trung bình bài kiểm tra của lớp là 75.",
+    "Tôi đã đọc đi đọc lại nhiều lần chỗ quan trọng.",
+    "Mục đích tôi đến Nhật là học tiếng Nhật.",
+    "Điều quan trọng là đứng ở lập trường của người kia mà suy nghĩ.",
+    "Màn hình điện thoại nhỏ nên khó đọc chữ.",
+    "Lời giải thích này khó, tôi không hiểu được.",
+    "Hôm qua ở gần đây xảy ra vụ việc, cảnh sát đã đến.",
+    "Ngày nào cũng bận, thời gian ngủ chỉ có 5 tiếng.",
+    "Điểm mạnh của anh ấy là tử tế với bất cứ ai."
+  ],
+  "gan-nghia": [
+    "Sáng nào bố tôi cũng ngồi vào máy tính.",
+    "Số trẻ em đang giảm.",
+    "Khi đến tận nơi thì thấy hẹp hơn trong ảnh.",
+    "Cửa hàng trưởng dạy việc cho mọi người như nhau.",
+    "Cái đồng hồ này chính xác.",
+    "Dáng vẻ thị trấn đã thay đổi."
+  ],
+  "cach-dung": [
+    "Chúng tôi đã bàn bạc và giải quyết được vấn đề.",
+    "Bà tôi trồng rau trong vườn.",
+    "Công ty này có tỷ lệ nữ cao.",
+    "Bộ phim truyền hình đó phát sóng vào thứ Sáu hằng tuần.",
+    "Bản đồ này chính xác và dễ dùng."
+  ],
+  "chia": [
+    "Tôi cố gắng ăn rau mỗi ngày.",
+    "Xin cố gắng đừng gọi điện vào lúc đêm khuya.",
+    "Tôi học tiếng Nhật để làm việc ở công ty Nhật.",
+    "Nhờ luyện tập, tôi đã bơi được 50 mét.",
+    "Đọc được chữ Hán rồi, tôi thấy báo thú vị hẳn lên.",
+    "Bận rộn hơn nên tôi không còn đọc sách nữa.",
+    "Dù bận thế nào tôi cũng ăn sáng.",
+    "Đợi bao lâu tàu cũng không đến.",
+    "Dù tiện đến đâu mà không dùng thì cũng vô nghĩa.",
+    "Theo dự báo thời tiết thì ngày mai nghe nói có tuyết rơi.",
+    "Chẳng phải cách này là đơn giản nhất sao?"
+  ],
+  "ngu-phap": [
+    "Tôi đã có khoảng thời gian vui vẻ cùng bạn bè.",
+    "Thị trấn đã thay đổi dần cùng với sự gia tăng dân số.",
+    "Đúng là món này đắt. Nhưng rất ngon.",
+    "Đúng là Internet tiện lợi. Nhưng cũng nhiều thông tin không đúng.",
+    "Vì sức khỏe, tôi cố gắng ngủ sớm.",
+    "Từ khi đến Nhật, tôi đã nói chuyện điện thoại được bằng tiếng Nhật.",
+    "Tôi đang để dành tiền để mua nhà.",
+    "Tôi làm việc mỗi ngày vì gia đình.",
+    "Gần đây tôi không còn xem TV mấy.",
+    "Hỏi bao nhiêu lần anh ấy cũng không trả lời.",
+    "Dù ai nói gì, tình cảm của cô ấy cũng không thay đổi.",
+    "Theo tin tức thì nghe nói bão sắp đến.",
+    "Theo báo thì nghe nói từ tháng sau tiền tàu sẽ tăng.",
+    "Chẳng phải trẻ em cũng cần điện thoại thông minh sao? Tôi nghĩ vậy.",
+    "Đi đâu cũng đông người.",
+    "Tôi làm thêm để đi du học."
+  ],
+  "doan-van": [
+    "Trước đây tôi xem tin tức trên TV. Nhưng từ khi mua điện thoại thông minh, tôi chuyển sang đọc trên Internet. Trên tàu cũng đọc được nên rất tiện.\nĐúng là Internet nhanh. Nhưng cũng có thông tin sai. Tuần trước cũng vậy, theo một trang web thì cửa hàng trước ga sẽ đóng cửa. Nhưng đó là tin bịa. Để biết thông tin đúng, tôi cố gắng so sánh vài bài báo."
+  ],
+  "doc-hieu": [
+    ["Ở nhà tôi, vào bữa tối, cả nhà cố gắng tắt TV và cũng không dùng điện thoại. Người khởi xướng là mẹ. Vì cả nhà ai cũng nhìn màn hình, không còn nói chuyện với nhau nữa. Lúc đầu yên lặng quá, tôi không biết nên nói gì. Nhưng dần dần chúng tôi bắt đầu kể chuyện ở trường, chuyện công việc. Bây giờ, đó là khoảng thời gian vui nhất trong ngày.",["Vì sao mẹ đặt ra quy tắc này? → Vì gia đình không còn nói chuyện với nhau.","Bây giờ “tôi” nghĩ thế nào về thời gian ăn tối? → Rất vui."]],
+    ["【Khóa học cho người dân “Cách đọc tin tức”】\nThời gian: thứ Bảy hằng tuần trong tháng 5, 14:00–16:00 (tất cả 4 buổi)\nĐịa điểm: tầng 2 thư viện thành phố\nPhí: 500 yên một buổi (sinh viên miễn phí)\nNội dung: luyện so sánh bài trên báo và trên Internet để chọn thông tin đúng.\nĐăng ký: chậm nhất ngày 25/4, tại quầy thư viện hoặc qua email. Không nhận qua điện thoại. Có thể tham gia chỉ một buổi.",["Nhân viên công ty dự cả 4 buổi thì hết bao nhiêu? → 2.000 yên.","Về việc đăng ký, điều nào đúng? → Có thể đăng ký qua email.","Ở khóa học này người ta làm gì? → Luyện so sánh bài báo để chọn thông tin."]]
+  ]
+};

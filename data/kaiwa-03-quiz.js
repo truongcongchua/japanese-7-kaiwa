@@ -42,3 +42,38 @@ N7.lessons["kaiwa-3"].quiz = {
     ["Bạn hỏi 「{場所|ばしょ}はどこ？」 nhưng địa điểm chưa có:", "まだ{決|き}まってないから、{決|き}まったら{知|し}らせるね。", "もう{行|い}ったから、{知|し}らないよ。", "{場所|ばしょ}が{空|あ}いているから、{行|い}こう。", "{場所|ばしょ}をごちそうするよ。", "{決|き}まったら{知|し}らせる: khi nào chốt sẽ báo."]
   ]
 };
+
+// Bản dịch của từng câu quiz, đúng thứ tự ở trên. Chỉ hiện sau khi trả lời.
+N7.lessons["kaiwa-3"].quizVi = {
+  "chia": [
+    "Tối nay cùng đi ăn cơm đi.",
+    "Cuối tuần cùng xem phim không?",
+    "Ngay khi chốt được địa điểm, em sẽ báo ạ.",
+    "Bọn em đang định tổ chức buổi liên hoan ạ…",
+    "Bọn tớ đang định cả nhóm cùng đi quán nhậu…",
+    "Thưa thầy/cô, thầy/cô đến dự tiệc với bọn em được không ạ?",
+    "Chốt được ngày giờ là tớ báo ngay nhé."
+  ],
+  "ngu-phap": [
+    "Ở Yokohama có lễ hội, cậu đi cùng không?",
+    "Tuần sau bọn em mở tiệc, thầy/cô đến dự được không ạ?",
+    "Thầy/cô cũng đi cùng bọn em nhé ạ?",
+    "Buổi nhậu cuối tuần, cậu đi cùng không?",
+    "Thưa thầy/cô, tuần sau thầy/cô có tiện không ạ?",
+    "Ngay khi biết số người, em sẽ liên lạc ạ.",
+    "Tối nay đi nhậu đi. Tớ đãi.",
+    "Chủ nhật tới, cậu đến nhà tớ được không?",
+    "Tuần sau anh/chị có tiện không ạ?"
+  ],
+  "dap-lai": [
+    "Tối nay đi xem phim không?",
+    "Thầy/cô cũng đi cùng bọn em nhé ạ?",
+    "Lịch cậu thế nào?",
+    "Cảm ơn ạ. Em rất mong đến hôm đó.",
+    "Hay đấy! Tớ muốn đi.",
+    "Vẫn chưa chốt, khi nào chốt tớ báo nhé."
+  ],
+  "doan-van": [
+    "Minh: Thưa thầy/cô, bây giờ thầy/cô có rảnh một chút không ạ?\nThầy/cô: Ừ, em nói đi.\nMinh: Thật ra là bọn em đang định tổ chức tiệc tất niên của lớp ạ…\nThầy/cô: Ồ, hay đấy.\nMinh: Thầy/cô cũng đi cùng bọn em nhé ạ?\nThầy/cô: Cảm ơn em. Khi nào vậy?\nMinh: Thứ Sáu tuần sau ạ, thầy/cô có tiện không ạ?\nThầy/cô: Thứ Sáu thì được.\nMinh: Em cảm ơn thầy/cô. Ngay khi chốt được địa điểm, em sẽ báo ạ."
+  ]
+};

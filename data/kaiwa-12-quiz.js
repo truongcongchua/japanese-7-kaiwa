@@ -42,3 +42,38 @@ N7.lessons["kaiwa-12"].quiz = {
     ["Bạn thân xin hút thuốc nhưng bạn rất ghét thuốc lá:", "ごめん、たばこは{苦手|にがて}だから、{外|そと}で{吸|す}ってもらえる？", "はい、{吸|す}わせていただきます。", "たばこを{吸|す}ってもよろしいでしょうか。", "{人|ひと}が{足|た}りないからね。", "Từ chối khéo với bạn: ごめん ＋ lý do ＋ ～てもらえる？"]
   ]
 };
+
+// Bản dịch của từng câu quiz, đúng thứ tự ở trên. Chỉ hiện sau khi trả lời.
+N7.lessons["kaiwa-12"].quizVi = {
+  "chia": [
+    "Thứ Ba tuần sau cho em nghỉ được không ạ?",
+    "Cho tôi dùng nhà vệ sinh được không ạ?",
+    "Em muốn xin nghỉ làm thêm từ cuối tháng này ạ…",
+    "Em mượn từ điển được không ạ?",
+    "Tôi mở cửa sổ được không?",
+    "Tớ hút chỉ một điếu thuốc thôi được không?",
+    "Cho tớ nghe thử đĩa CD này một chút được không?"
+  ],
+  "ngu-phap": [
+    "Em thấy khó chịu trong người, em nghỉ ngoài kia một chút được không ạ?",
+    "Tớ mệt rồi, ngồi một chút được không?",
+    "Thật ra là về chuyện thứ làm thêm ạ.",
+    "Anh/chị cửa hàng trưởng ơi, mai cho em nghỉ được không ạ?",
+    "Em có chút việc muốn nhờ ạ…",
+    "Tôi chụp ảnh được không ạ?",
+    "Cho tớ đọc cuốn truyện tranh này được không?",
+    "Bạn em đến chơi nên em muốn xin về sớm ạ…",
+    "Em đau đầu nên về sớm được không ạ?"
+  ],
+  "dap-lai": [
+    "Em muốn xin nghỉ ngày thứ Năm ạ…",
+    "Cho tớ nghe thử một chút được không?",
+    "Vâng, em cảm ơn ạ. Thi xong em sẽ cố gắng.",
+    "Xin lỗi, tôi không nhịn được nên cho tôi dùng nhà vệ sinh được không ạ?",
+    "Em mượn được không ạ?",
+    "Xin lỗi, tớ không chịu được thuốc lá, cậu ra ngoài hút giúp tớ được không?"
+  ],
+  "doan-van": [
+    "Minh: Xin lỗi anh/chị cửa hàng trưởng. Em có chút việc muốn nhờ ạ…\nCửa hàng trưởng: Ừ, việc gì vậy?\nMinh: Về chuyện thứ Sáu tuần sau ạ.\nCửa hàng trưởng: Ừ.\nMinh: Em có buổi phỏng vấn đại học nên cho em nghỉ được không ạ?\nCửa hàng trưởng: Thứ Sáu à? Đang thiếu người đây… Nhưng phỏng vấn thì đành chịu thôi. Được rồi.\nMinh: Em cảm ơn ạ.\nCửa hàng trưởng: Cố lên nhé."
+  ]
+};

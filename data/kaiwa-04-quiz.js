@@ -42,3 +42,38 @@ N7.lessons["kaiwa-4"].quiz = {
     ["Trước khi nêu lý do từ chối, bạn nên nói gì khi được mời đến nhà?", "ありがとうございます。とてもうれしいんですが…。", "{忙|いそが}しいです。", "どうしてわたしですか。", "それは{困|こま}ります。", "Theo nagare: cảm ơn lời mời trước."]
   ]
 };
+
+// Bản dịch của từng câu quiz, đúng thứ tự ở trên. Chỉ hiện sau khi trả lời.
+N7.lessons["kaiwa-4"].quizVi = {
+  "chia": [
+    "Ngày mai em có hẹn bạn đến chơi rồi ạ…",
+    "Em rất muốn được đi ạ, nhưng…",
+    "Tại em hát kém ạ…",
+    "Em xin lỗi vì không giúp được gì ạ.",
+    "Tuần sau tớ có bài kiểm tra nên không cho mượn từ điển điện tử được.",
+    "Lần sau lại rủ tớ nhé.",
+    "Em bị cảm nên trong người không khỏe ạ…"
+  ],
+  "ngu-phap": [
+    "Tại em có hẹn từ trước rồi ạ…",
+    "Thứ Bảy thì em đi được ạ…",
+    "Em rất xin lỗi, nhưng ngày mai thì hơi…",
+    "Ngày mai em có lịch làm thêm rồi ạ…",
+    "Em mong lần sau lại được mời ạ.",
+    "Xin lỗi cậu nhé, ngày mai thì hơi…",
+    "A: “Mai cậu đến được không?” B: “Chuyện là… Tớ vướng ca làm thêm.”",
+    "Tớ rất muốn đi nhưng mà…",
+    "Tớ có hẹn bạn đến chơi rồi…"
+  ],
+  "dap-lai": [
+    "Ngày mai em có hẹn bạn đến chơi rồi ạ…",
+    "Xin lỗi, tớ có hẹn rồi… Lần sau lại rủ tớ nhé.",
+    "Em xin lỗi ạ. Em mong lần sau lại được mời ạ.",
+    "Em xin lỗi vì không giúp được gì ạ.",
+    "Không sao, cậu đừng bận tâm. Để lần sau nhé.",
+    "Em cảm ơn ạ. Em rất vui, nhưng mà…"
+  ],
+  "doan-van": [
+    "Đàn anh/chị: Hà ơi, mai cùng mọi người đi ăn không?\nHà: Cảm ơn anh/chị đã rủ em. Nhưng em rất xin lỗi, ngày mai thì hơi…\nĐàn anh/chị: Ơ, em có việc gì à?\nHà: Em có hẹn bạn ở quê sang chơi rồi ạ…\nĐàn anh/chị: Vậy à. Thế thì đành chịu nhỉ.\nHà: Em rất muốn đi mà… Chủ nhật thì em đi được ạ.\nĐàn anh/chị: Anh/chị hiểu rồi. Để lần sau nhé.\nHà: Vâng. Lần sau lại rủ em nhé ạ."
+  ]
+};
