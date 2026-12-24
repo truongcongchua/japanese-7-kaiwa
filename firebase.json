@@ -1,0 +1,19 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": ["**/.*", "**/.*/**", "**/node_modules/**", "books/**", "docs/**", "tools/**", "firebase.json", "firestore.rules", "**/*.md", "**/*.log"],
+    "headers": [
+      { "source": "**", "headers": [
+        { "key": "Cache-Control", "value": "no-cache" },
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ] }
+    ]
+  },
+  "firestore": { "database": "(default)", "location": "asia-southeast1", "rules": "firestore.rules" },
+  "emulators": {
+    "hosting": { "port": 5000 },
+    "auth": { "port": 9099 },
+    "firestore": { "port": 8080 },
+    "ui": { "enabled": false }
+  }
+}

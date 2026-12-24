@@ -1,2 +1,6 @@
 # Sách quét có bản quyền, chỉ giữ trên máy
 books/
+
+# Firebase
+.firebase/
+*-debug.log

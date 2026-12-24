@@ -11,8 +11,10 @@ Nội dung ở mức N3 trở xuống, câu ngắn để dễ thuộc. Chữ Há
 
 ## Mở web
 
+**Vào thẳng: https://tiengnhat7-kaiwa.web.app** (đăng nhập Google thì đổi máy vẫn còn tiến trình)
+
 > [!TIP]
-> ### Cách nhanh nhất, không cần cài đặt gì
+> ### Muốn giữ một bản trên máy
 >
 > 1. **[Tải file ZIP](https://github.com/truongcongchua/japanese-7-kaiwa/archive/refs/heads/main.zip)** rồi giải nén.
 > 2. Bấm đúp vào **`index.html`** để mở bằng trình duyệt.
@@ -66,7 +68,7 @@ Có thể luyện từng dạng, mỗi vòng tối đa 15 câu và ưu tiên câ
 
 - Tắt **Furigana** hoặc **Nghĩa Việt** ở góc trên để tự kiểm tra.
 - Ở câu chọn đáp án, bấm phím `1` đến `4` thay cho chuột.
-- Kết quả lưu ngay trong trình duyệt. Đổi máy hoặc xóa dữ liệu trình duyệt thì phải làm lại từ đầu.
+- Tiến trình lưu ngay trong trình duyệt. Trên bản web có nút **Đăng nhập**, đăng nhập bằng Google thì đổi máy vẫn còn. Bản tải ZIP chỉ lưu trên máy.
 - Phần nghe dùng giọng đọc của trình duyệt, nên máy cần có giọng tiếng Nhật.
 
 ## Các bài đã có
@@ -108,6 +110,10 @@ Bài 4 của Topic được tự soạn theo chủ đề, vì bản sách dùng 
 index.html          trang duy nhất của web
 css/style.css       giao diện
 js/app.js           hiển thị bài học và chạy quiz
+js/progress.js      lưu tiến trình trên máy
+js/account.js       đăng nhập Google, đồng bộ tiến trình (chỉ chạy trên Firebase Hosting)
+firebase.json       cấu hình deploy, danh sách file không đưa lên
+firestore.rules     quyền: mỗi người chỉ đọc và ghi tiến trình của mình
 data/index.js       mục lục hai cuốn sách
 data/kaiwa-XX.js    nội dung bài Kaiwa, kèm kaiwa-XX-quiz.js
 data/topic-XX.js    nội dung bài Topic, kèm topic-XX-quiz.js
@@ -135,6 +141,22 @@ node tools/check-quiz.js kaiwa-19   # một bài
 Lệnh báo chữ Hán thiếu furigana và câu quiz thiếu đáp án. Mỗi bài phải in ra `loi: []`. Lệnh không biết một câu có hai đáp án đúng hay không, nên vẫn cần đọc lại bằng mắt.
 
 Thấy câu nào sai hoặc khó hiểu, bạn cứ mở [issue](https://github.com/truongcongchua/japanese-7-kaiwa/issues), nhớ ghi số bài và câu đó.
+
+## Đưa bản mới lên web
+
+Push lên `main` là đủ: GitHub Actions chạy `tools/check-quiz.js`, không có lỗi thì tự deploy (`.github/workflows/deploy.yml`). Riêng khi sửa `firestore.rules` thì deploy bằng tay:
+
+```bash
+npx firebase-tools deploy --only firestore --project tiengnhat7-kaiwa
+```
+
+Thử đăng nhập và đồng bộ trên máy (cần Java 21 trở lên), không đụng tới dữ liệu thật:
+
+```bash
+npx firebase-tools emulators:start --project demo-n7
+```
+
+Mã của mỗi câu quiz lấy từ nội dung câu, nên sửa câu nào thì tiến trình của riêng câu đó tính lại từ đầu.
 
 ## Nguồn và bản quyền
 

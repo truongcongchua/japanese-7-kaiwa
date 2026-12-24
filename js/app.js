@@ -46,9 +46,15 @@
 
   /* ---------- Mục lục ---------- */
   const all = b => N7.books[b].parts.flatMap(p => p.lessons);
-  const doneCount = b => all(b).filter(l => store.get(`score-${b}-${l[0]}`)).length;
+  const doneCount = b => all(b).filter(l => N7P.started(`${b}-${l[0]}`)).length;
+  const bankIds = {};
+  const score = key => {
+    if (!N7.lessons[key] || !N7P.started(key)) return null;
+    const ids = bankIds[key] ||= [...new Set(Object.values(parseBank(N7.lessons[key])).flat().map(x => x.id))];
+    return [ids.filter(id => N7P.isOk(key, id)).length, ids.length];
+  };
   const state = (b, n) => {
-    const s = store.get(`score-${b}-${n}`);
+    const s = score(`${b}-${n}`);
     if (s) return `<span class="state done">Quiz ${s[0]}/${s[1]}</span>`;
     return N7.lessons[`${b}-${n}`] ? `<span class="state ready">Học được</span>` : `<span class="state">Để trống</span>`;
   };
@@ -58,9 +64,14 @@
   const tocTopic = h => `<section class="toc" data-book-page="topic"><div class="wrap"><${h} style="font-size:34px" lang="ja">トピックによる日本語総合演習</${h}><p>Các chủ đề có trong file sách của bạn.</p>
     <ul class="units">${all("topic").map(([n, t, v]) => `<li><a href="#/topic/${n}"><span class="num">${n}</span>${ja(t, "strong")}${vi(v)}${state("topic", n)}</a></li>`).join("")}</ul></div></section>`;
 
+  // Nút mở lại phần đang học dở
+  const resume = () => {
+    const [book, n, tab] = N7P.last()?.[0].split("/") || [], t = TABS[book]?.find(x => x[0] === tab);
+    return t && N7.lessons[`${book}-${n}`] ? `<a class="btn main resume" href="#/${book}/${n}/${tab}">Học tiếp: ${book === "kaiwa" ? "Kaiwa" : "Topic"} bài ${n}, ${t[1]}</a>` : "";
+  };
   const home = () => {
     app.innerHTML = `<section class="hero"><div class="wrap talk">
-      <div class="say">${face("A", true)}<div class="bubble l"><h1 lang="ja">${ruby("{今日|きょう}は、{何|なに}を{練習|れんしゅう}しますか。")}</h1>${vi("Hôm nay mình luyện gì nhỉ?")}</div></div>
+      <div class="say">${face("A", true)}<div class="bubble l"><h1 lang="ja">${ruby("{今日|きょう}は、{何|なに}を{練習|れんしゅう}しますか。")}</h1>${vi("Hôm nay mình luyện gì nhỉ?")}${resume()}</div></div>
       <div class="say me"><div class="replies">
         <a class="bubble r reply" style="--bg:var(--kaiwa)" href="#/kaiwa"><h2 lang="ja">会話に挑戦！</h2><p>Mẫu câu, hội thoại mẫu và tình huống đóng vai.</p><small>Đã làm quiz ${doneCount("kaiwa")}/${all("kaiwa").filter(l => N7.lessons[`kaiwa-${l[0]}`]).length} bài</small></a>
         <a class="bubble r reply" style="--bg:var(--topic)" href="#/topic"><h2 lang="ja">トピック</h2><p>Từ vựng, ngữ pháp và bài tập theo chủ đề.</p><small>Đã làm quiz ${doneCount("topic")}/${all("topic").length} bài</small></a>
@@ -210,7 +221,6 @@
     }
     function end() {
       const ok = log.filter(Boolean).length, wrong = qs.filter((_, k) => !log[k]);
-      if (!hub && qs.length === bank.length) store.set("score-" + key, [ok, qs.length]);
       el.innerHTML = `<div class="quiz end"><p class="score">${ok}/${qs.length}</p><p>${wrong.length ? `Còn ${wrong.length} câu cần xem lại.` : "Bạn trả lời đúng hết."}</p>
         <div class="btns">${wrong.length ? `<button type="button" class="btn main" data-w>Làm lại câu sai</button>` : ""}<button type="button" class="btn" data-r>${hub ? hub.again : "Làm lại từ đầu"}</button>${hub ? `<button type="button" class="btn" data-h>Chọn dạng khác</button>` : ""}</div>
         ${wrong.length ? `<ul class="ex">${wrong.map(q => `<li>${ja(mark(q.q), "p", "q")}<p lang="ja"><b>${ruby(answer(q))}</b></p><p lang="ja">${ruby(q.why)}</p></li>`).join("")}</ul>` : ""}</div>`;
@@ -339,10 +349,10 @@
   }
   function quizHub(el, L, key) {
     const bank = parseBank(L), every = Object.values(bank).flat(), ids = new Set(every.map(x => x.id));
-    const done = new Set(store.get("ok-" + key, []).filter(x => ids.has(x)));
-    const save = () => { store.set("ok-" + key, [...done]); store.set("score-" + key, [done.size, ids.size]); };
+    const done = { has: id => N7P.isOk(key, id) };
     const make = x => { const q = x.make(); return { ...q, task: q.task || (q.type === "choice" || x.part === "chia" ? x.task : "") }; };
     const count = l => l.filter(x => done.has(x.id)).length;
+    const wrong = l => { const n = l.filter(x => N7P.isWrong(key, x.id)).length; return n ? `, sai ${n}` : ""; };
     const round = l => {
       if (l[0].part === "doan-van" && l.length < 16 || l[0].part === "doc-hieu") return l;
       const s = shuffle(l), left = s.filter(x => !done.has(x.id));
@@ -352,12 +362,12 @@
     const play = pick => {
       const l = pick();
       el.innerHTML = `<p class="backq"><button type="button" class="btn" data-back>Các dạng bài</button></p><div data-run></div>`;
-      quiz($("[data-run]", el), l.map(make), key, { on: (q, ok) => { ok ? done.add(q.id) : done.delete(q.id); save(); }, again: "Làm vòng tiếp", next: () => play(pick), menu });
+      quiz($("[data-run]", el), l.map(make), key, { on: (q, ok) => N7P.mark(key, q.id, ok), again: "Làm vòng tiếp", next: () => play(pick), menu });
       $("[data-back]", el).onclick = menu;
     };
     function menu() {
-      el.innerHTML = `<div class="bar"><div><h2>${L.model ? "Quiz theo dạng bài" : "Quiz theo dạng đề JLPT"}</h2><p>Đã đúng ${done.size}/${ids.size} câu. Mỗi vòng tối đa 15 câu, ưu tiên câu chưa đúng.</p></div><button type="button" class="btn main" data-p="mix">Đề tổng hợp 20 câu</button></div>
-        ${GROUPS.filter(([, a, b]) => PARTS.slice(a, b).some(p => bank[p[0]].length)).map(([g, a, b]) => `<h3 class="pgroup">${g}</h3><div class="parts">${PARTS.slice(a, b).filter(p => bank[p[0]].length).map(([k, t, v]) => `<button type="button" class="qpart" data-p="${k}">${ja(t, "b")}${vi(v, "span")}<span class="meter"><i style="width:${count(bank[k]) / bank[k].length * 100}%"></i></span><small>Đúng ${count(bank[k])}/${bank[k].length}</small></button>`).join("")}</div>`).join("")}`;
+      el.innerHTML = `<div class="bar"><div><h2>${L.model ? "Quiz theo dạng bài" : "Quiz theo dạng đề JLPT"}</h2><p>Đã đúng ${[...ids].filter(done.has).length}/${ids.size} câu. Mỗi vòng tối đa 15 câu, ưu tiên câu chưa đúng.</p></div><button type="button" class="btn main" data-p="mix">Đề tổng hợp 20 câu</button></div>
+        ${GROUPS.filter(([, a, b]) => PARTS.slice(a, b).some(p => bank[p[0]].length)).map(([g, a, b]) => `<h3 class="pgroup">${g}</h3><div class="parts">${PARTS.slice(a, b).filter(p => bank[p[0]].length).map(([k, t, v]) => `<button type="button" class="qpart" data-p="${k}">${ja(t, "b")}${vi(v, "span")}<span class="meter"><i style="width:${count(bank[k]) / bank[k].length * 100}%"></i></span><small>Đúng ${count(bank[k])}/${bank[k].length}${wrong(bank[k])}</small></button>`).join("")}</div>`).join("")}`;
       $$("[data-p]", el).forEach(b => b.onclick = () => play(b.dataset.p === "mix" ? mixed : () => round(bank[b.dataset.p])));
     }
     menu();
@@ -379,6 +389,7 @@
     app.innerHTML = `<div data-book-page="${book}"><header class="lead"><div class="wrap"><span class="big">${n}</span><div>${ja(t, "h1")}${vi(v)}${L ? `<p class="goal">Mục tiêu: ${L.goal}</p>` : ""}</div><div class="steps">${nav(-1, "Bài trước", "Bài trước")}${nav(1, "Bài sau", "Bài sau")}</div></div></header>
       ${L ? `<nav class="tabs" aria-label="Phần trong bài"><div class="wrap">${TABS[book].map(([k, x]) => `<a href="#/${book}/${n}/${k}" ${k === tab ? 'aria-current="page"' : ""}>${x}</a>`).join("")}</div></nav>` : ""}<div class="wrap body"></div></div>`;
     const b = $(".body");
+    if (L) N7P.setLast(`${book}/${n}/${tab}`);
     if (!L) {
       const s = 2;
       b.innerHTML = `<div class="empty"><h2>Bài ${n} để trống</h2><p>Bài này không nằm trong phần cần ôn.</p><a class="btn main" href="#/${book}/${s}">Mở bài ${s}</a></div>`;
@@ -419,5 +430,7 @@
   app.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) { stop(); speak(b.dataset.say); } });
   document.querySelector(".skip").onclick = e => { e.preventDefault(); app.focus(); };
   addEventListener("hashchange", route);
+  // Tiến trình đổi vì đăng nhập hoặc đồng bộ: vẽ lại, trừ khi đang làm dở một vòng quiz
+  addEventListener("n7-progress", () => { if ($(".body") && (!location.hash.endsWith("/quiz") || $("[data-run]"))) return; const y = scrollY; route(); scrollTo({ top: y, behavior: "instant" }); });
   route();
 })();

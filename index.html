@@ -22,8 +22,33 @@
     <button type="button" id="t-furi" aria-pressed="true">Furigana</button>
     <button type="button" id="t-vi" aria-pressed="true">Nghĩa Việt</button>
   </div>
+  <button type="button" id="t-account" class="acc" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2.5 18c0-4 3.5-5.5 7.5-5.5s7.5 1.5 7.5 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Đăng nhập</span></button>
 </header>
 <main id="app" tabindex="-1"></main>
+<dialog id="account" class="account" aria-label="Tài khoản">
+  <div data-main>
+    <div data-out>
+      <h2>Lưu tiến trình vào tài khoản</h2>
+      <p>Không đăng nhập vẫn học được, nhưng tiến trình chỉ nằm trên máy này. Đăng nhập thì đổi máy vẫn còn.</p>
+      <p data-app hidden>Google không cho đăng nhập trong app nhắn tin. Hãy mở link này bằng Chrome hoặc Safari. <button type="button" class="btn" data-copy>Chép link</button></p>
+      <button type="button" class="btn main" data-google>Đăng nhập bằng Google</button>
+    </div>
+    <div data-in hidden>
+      <h2 data-name></h2>
+      <p data-email></p>
+      <button type="button" class="btn main" data-signout>Đăng xuất</button>
+      <button type="button" class="btn" data-reset>Xóa tiến trình</button>
+    </div>
+    <p data-status role="status"></p>
+    <p data-problem role="alert"></p>
+    <button type="button" class="btn" data-close>Đóng</button>
+  </div>
+  <div data-ask hidden>
+    <p data-text></p>
+    <button type="button" class="btn main" data-yes></button>
+    <button type="button" class="btn" data-no></button>
+  </div>
+</dialog>
 <script src="data/index.js"></script>
 <script src="data/kaiwa-02.js"></script>
 <script src="data/kaiwa-03.js"></script>
@@ -60,6 +85,8 @@
 <script src="data/kaiwa-16-quiz.js"></script>
 <script src="data/kaiwa-19-quiz.js"></script>
 <script src="data/kaiwa-22-quiz.js"></script>
+<script src="js/progress.js"></script>
 <script src="js/app.js"></script>
+<script src="js/account.js"></script>
 </body>
 </html>

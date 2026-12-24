@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Mỗi người chỉ đọc và ghi được tiến trình của chính mình
+    match /users/{uid}/progress/{key} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid && valid(key, request.resource.data);
+    }
+  }
+  function valid(key, d) {
+    return (key.matches('^(kaiwa|topic)-[0-9]{1,2}$') && d.keys().hasOnly(['q']) && d.q is map && d.q.size() <= 1000)
+      || (key == 'last' && d.keys().hasOnly(['last']) && d.last is list && d.last.size() == 2
+          && d.last[0] is string && d.last[0].size() <= 60 && d.last[1] is int);
+  }
+}
