@@ -1,0 +1,34 @@
+# Push lên main thì kiểm tra dữ liệu bài học, không lỗi thì đưa web lên Firebase Hosting.
+# Quy tắc Firestore (firestore.rules) không deploy ở đây, xem README.
+name: Deploy web
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: deploy
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Kiểm tra bài học và quiz
+        shell: bash
+        run: |
+          node tools/check-quiz.js | tee "$RUNNER_TEMP/ketqua.txt"
+          if grep -v 'loi: \[\]$' "$RUNNER_TEMP/ketqua.txt"; then echo "::error::Có bài bị lỗi, web giữ bản cũ."; exit 1; fi
+      - name: Đưa lên Firebase Hosting
+        env:
+          KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/firebase-key.json
+        run: |
+          printf '%s' "$KEY" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          npx --yes firebase-tools@16.0.1 deploy --only hosting --project tiengnhat7-kaiwa --non-interactive
+      - name: Xóa khóa khỏi máy chạy
+        if: always()
+        run: rm -f "${{ runner.temp }}/firebase-key.json"
