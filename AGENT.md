@@ -108,8 +108,9 @@ Trong lúc duyệt, câu nào vượt N3 hoặc quá dài để thuộc thì vi�
 
 1. Tạo `data/kaiwa-XX.js` (hai chữ số) và `data/kaiwa-XX-quiz.js` theo cấu trúc bên dưới.
 2. Thêm `<script>` của hai file vào `index.html`, trước `js/app.js`; file quiz đặt sau file bài và sau `data/quiz-kanji.js`.
-3. Chạy `node tools/check-quiz.js kaiwa-<số bài>`, danh sách `loi` phải rỗng.
-4. Mở server `web` trong `.claude/launch.json` (cổng 5177), vào `#/kaiwa/<số bài>`, xem đủ 4 tab, bấm qua từng tình huống, kiểm tra console không có lỗi và furigana hiện đúng.
+3. Thêm role card của bài vào `data/role-cards.js` cho phần bốc tình huống (`#/kaiwa/boc`): cặp đầu chép nguyên ロールカード A/B của sách (kèm tài liệu của thẻ), sau đó mỗi tình huống cuối bài một cặp tự soạn, đúng thứ tự và vai A/B của `situations`. Mỗi thẻ chỉ ghi điều vai đó biết, không viết sẵn câu trả lời.
+4. Chạy `node tools/check-quiz.js kaiwa-<số bài>`, danh sách `loi` phải rỗng.
+5. Mở server `web` trong `.claude/launch.json` (cổng 5177), vào `#/kaiwa/<số bài>`, xem đủ 4 tab, bấm qua từng tình huống, kiểm tra console không có lỗi và furigana hiện đúng.
 
 ## Cấu trúc file dữ liệu
 

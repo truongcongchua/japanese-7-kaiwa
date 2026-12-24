@@ -58,7 +58,7 @@
     if (s) return `<span class="state done">Quiz ${s[0]}/${s[1]}</span>`;
     return N7.lessons[`${b}-${n}`] ? `<span class="state ready">Học được</span>` : `<span class="state">Để trống</span>`;
   };
-  const tocKaiwa = h => `<section class="toc" data-book-page="kaiwa"><div class="wrap"><${h} style="font-size:34px" lang="ja">会話に挑戦！</${h}><p>22 bài, chia theo ba chặng của sách.</p>
+  const tocKaiwa = h => `<section class="toc" data-book-page="kaiwa"><div class="wrap"><${h} style="font-size:34px" lang="ja">会話に挑戦！</${h}><p>22 bài, chia theo ba chặng của sách.</p><a class="btn main tdraw" href="#/kaiwa/boc">Bốc tình huống</a>
     ${N7.books.kaiwa.parts.map(p => `<div class="part"><div class="part-h">${ja(p.title, "h3")}${vi(p.vi)}</div><ul class="rows">
       ${p.lessons.map(([n, t, v]) => `<li><a href="#/kaiwa/${n}"><span class="num">${n}</span><span>${ja(t, "strong")}${vi(v, "span")}</span>${state("kaiwa", n)}</a></li>`).join("")}</ul></div>`).join("")}</div></section>`;
   const tocTopic = h => `<section class="toc" data-book-page="topic"><div class="wrap"><${h} style="font-size:34px" lang="ja">トピックによる日本語総合演習</${h}><p>Các chủ đề có trong file sách của bạn.</p>
@@ -147,16 +147,73 @@
     draw();
   }
 
-  function situations(el, list) {
+  function situations(el, list, n) {
     let cur = 0;
     const draw = () => {
-      el.innerHTML = `<div class="bar"><h2>Chọn tình huống để luyện</h2></div><div class="themes">${list.map((s, i) => `<button type="button" class="theme" data-i="${i}" aria-pressed="${i === cur}"><span class="n">${i + 1}</span>${ja(s.t, "b")}${vi(s.vi, "span")}</button>`).join("")}</div><div class="slotd"></div>`;
+      el.innerHTML = `<div class="bar"><h2>Chọn tình huống để luyện</h2>${n ? `<a class="btn" href="#/kaiwa/boc/${n}">Bốc ngẫu nhiên</a>` : ""}</div><div class="themes">${list.map((s, i) => `<button type="button" class="theme" data-i="${i}" aria-pressed="${i === cur}"><span class="n">${i + 1}</span>${ja(s.t, "b")}${vi(s.vi, "span")}</button>`).join("")}</div><div class="slotd"></div>`;
       const s = list[cur], box = $(".slotd", el);
       if (s.dialogue) dialogue(box, s.dialogue, s.vi);
       else box.innerHTML = `<div class="empty"><h2>Chưa có bài hội thoại cho tình huống ${cur + 1}</h2><p>Thử tự nói theo ba bước: chào hỏi, gây ấn tượng, kết thúc.</p></div>`;
       $$(".theme", el).forEach(b => b.onclick = () => { stop(); cur = +b.dataset.i; draw(); $(`[data-i="${cur}"]`, el).focus({ preventScroll: true }); });
     };
     draw();
+  }
+
+  /* ---------- Bốc tình huống: hai role card A, B như khi thi nói ---------- */
+  function draw(only) {
+    const nums = all("kaiwa").map(l => l[0]).filter(n => N7.cards[`kaiwa-${n}`]);
+    const saved = store.get("draw", {});
+    let on = nums.includes(only) ? [only] : (saved.on || nums).filter(n => nums.includes(n)), used = saved.used || [], cur = null, timer;
+    if (!on.length) on = nums;
+    const save = () => store.set("draw", { on, used });
+    const pool = () => on.flatMap(n => N7.cards[`kaiwa-${n}`].map((_, i) => `${n}-${i}`));
+    const left = () => pool().filter(x => !used.includes(x));
+    app.innerHTML = `<section class="draw" data-book-page="kaiwa"><div class="wrap"><h1>Bốc tình huống</h1><p>Bốc một tình huống như khi thi nói. Mỗi người lật một thẻ, đọc vai của mình rồi nói.</p>
+      <fieldset class="picks"><legend>Bốc trong các bài</legend><button type="button" class="pick" data-n="all">Tất cả</button>${nums.map(n => `<button type="button" class="pick" data-n="${n}">${n}</button>`).join("")}</fieldset>
+      <div class="table"><div class="pile" aria-hidden="true"><i></i><i></i><i></i></div><div><button type="button" class="btn main" data-draw>Bốc</button><p data-left role="status"></p></div></div>
+      <div data-deal></div><div data-sample></div></div></section>`;
+    const deal = $("[data-deal]"), sample = $("[data-sample]"), go = $("[data-draw]");
+    const info = () => {
+      $$(".pick").forEach(b => b.setAttribute("aria-pressed", b.dataset.n === "all" ? on.length === nums.length : on.length < nums.length && on.includes(+b.dataset.n)));
+      const n = left().length;
+      $("[data-left]").textContent = n ? `Còn ${n}/${pool().length} tình huống chưa bốc` : "Đã bốc hết, lần sau sẽ trộn lại từ đầu";
+    };
+    $$(".pick").forEach(b => b.onclick = () => {
+      const n = +b.dataset.n;
+      if (b.dataset.n === "all") on = nums;
+      else if (on.length === nums.length) on = [n];
+      else on = on.includes(n) ? on.filter(x => x !== n) : nums.filter(x => x === n || on.includes(x));
+      if (!on.length) on = nums;
+      save(); info();
+    });
+    const row = (k, t) => `<div><dt lang="ja">${ruby(k)}</dt>${ja(t, "dd")}</div>`;
+    const card = (who, [r, s, t, v, x], f) => `<div class="rcard" data-who="${who}">
+      <button type="button" class="rback">${face(f)}<b>${who}</b><span>Bấm để lật</span></button>
+      <article class="rfront" tabindex="-1" aria-label="Role card ${who}" inert><h2 lang="ja">ロールカード ${who}</h2>
+        <dl>${row("{役割|やくわり}", r)}${row("{状況|じょうきょう}", s)}${row("すること", t)}</dl>
+        ${x ? `<div class="rextra">${ja(x[0], "h3")}<ul>${x[1].map(l => ja(l, "li")).join("")}</ul></div>` : ""}${vi(v)}<button type="button" class="btn" data-hide>Úp lại</button></article></div>`;
+    const flip = (el, open) => {
+      el.classList.toggle("open", open);
+      $(".rback", el).inert = open; $(".rfront", el).inert = !open;
+      $(open ? ".rfront" : ".rback", el).focus({ preventScroll: true });
+    };
+    function show() {
+      const [n, i] = cur.split("-").map(Number), L = N7.lessons[`kaiwa-${n}`], d = i ? L.situations[i - 1].dialogue : L.model, two = N7.cards[`kaiwa-${n}`][i];
+      deal.innerHTML = `<div class="bar"><div><h2>Bài ${n}, ${i ? `tình huống ${i} cuối bài` : "role card trong sách"}</h2><p lang="ja">＊${d.flow[0].lines[0][0]}さんから{0}</p></div><button type="button" class="btn" data-sam>Xem hội thoại mẫu</button></div>
+        <div class="rcards">${card("A", two[0], d.faces ? d.faces[0] : "A")}${card("B", two[1], d.faces ? d.faces[1] : "B")}</div>`.replace("{0}", ruby("{話|はな}しましょう"));
+      $$(".rcard", deal).forEach(c => { $(".rback", c).onclick = () => flip(c, true); $("[data-hide]", c).onclick = () => flip(c, false); });
+      $("[data-sam]", deal).onclick = e => { e.target.remove(); dialogue(sample, d, "Hội thoại mẫu"); sample.scrollIntoView({ block: "start" }); };
+    }
+    go.onclick = () => {
+      stop(); clearTimeout(timer);
+      let l = left();
+      if (!l.length) { const p = pool(); used = used.filter(x => !p.includes(x)); l = p.length > 1 ? p.filter(x => x !== cur) : p; }
+      cur = l[Math.random() * l.length | 0]; used.push(cur); save();
+      deal.innerHTML = sample.innerHTML = "";
+      go.disabled = true; $(".pile").classList.add("mix");
+      timer = setTimeout(() => { if (!go.isConnected) return; $(".pile").classList.remove("mix"); go.disabled = false; go.textContent = "Bốc tiếp"; info(); show(); $(".rback", deal).focus({ preventScroll: true }); deal.scrollIntoView({ block: "start" }); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 750);
+    };
+    info();
   }
 
   /* ---------- Bài tập trong sách ---------- */
@@ -399,7 +456,7 @@
     } else if (tab === "tu-vung") vocab(b, L.vocab, "Từ vựng");
     else if (tab === "ngu-phap") b.innerHTML = `<div class="bar"><h2>Ngữ pháp</h2></div>${patterns(L.patterns)}`;
     else if (tab === "kaiwa") dialogue(b, L.model, "Kaiwa mẫu theo nagare");
-    else if (tab === "tinh-huong") situations(b, L.situations);
+    else if (tab === "tinh-huong") situations(b, L.situations, N7.cards[`kaiwa-${n}`] && n);
     else if (tab === "bai-tap") exercises(b, L.exercises);
     else if (Array.isArray(L.quiz)) quiz(b, L.quiz, `${book}-${n}`);
     else quizHub(b, L, `${book}-${n}`);
@@ -411,7 +468,8 @@
     stop();
     const [book, n, tab] = location.hash.replace(/^#\/?/, "").split("/");
     const same = last === `${book}/${n}`, y = scrollY;
-    if (N7.books[book] && all(book).some(l => l[0] === +n)) lesson(book, +n, tab);
+    if (book === "kaiwa" && n === "boc") draw(+tab);
+    else if (N7.books[book] && all(book).some(l => l[0] === +n)) lesson(book, +n, tab);
     else if (book === "kaiwa") app.innerHTML = tocKaiwa("h1");
     else if (book === "topic") app.innerHTML = tocTopic("h1");
     else home();

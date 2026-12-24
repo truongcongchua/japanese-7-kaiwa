@@ -7,10 +7,21 @@ const app = fs.readFileSync(path.join(root, "js/app.js"), "utf8");
 const cut = (a, b) => app.slice(app.indexOf(a), app.indexOf(b));
 const plain = s => s.replace(/\{([^|{}]+)\|[^{}]+\}/g, "$1");
 const { parseBank } = new Function("N7", "plain", app.match(/  const shuffle = a =>[\s\S]*?;\n/)[0] + cut("  const PARTS = [", "  function quizHub(") + "return { parseBank };")(N7, plain);
+// Role card (data/role-cards.js): đủ cặp cho role card của sách và mọi tình huống, đủ furigana
+const cardErrors = (id, L) => {
+  if (!L.model) return [];
+  const list = N7.cards[id] || [], loi = [];
+  if (list.length !== L.situations.length + 1) loi.push(`role card: có ${list.length} cặp, cần ${L.situations.length + 1}`);
+  for (const pair of list) for (const c of pair) {
+    if (pair.length !== 2 || c.length < 4 || c.slice(0, 4).some(t => !t)) loi.push("role card thiếu phần: " + c[0]);
+    for (const t of c.flat(2)) if (/[\u4e00-\u9fff]/.test(t.replace(/\{[^|{}]+\|[^{}]+\}/g, ""))) loi.push("thiếu furigana: " + t);
+  }
+  return loi;
+};
 const args = process.argv.slice(2), full = args.includes("-v");
 const pick = args.filter(a => a !== "-v");
 for (const id of pick.length ? pick : Object.keys(N7.lessons)) {
-  const L = N7.lessons[id], loi = [];
+  const L = N7.lessons[id], loi = cardErrors(id, L);
   const go = x => {
     if (typeof x === "string") { if (!/chữ [金木]/.test(x) && /[\u4e00-\u9fff]/.test(x.replace(/\{[^|{}]+\|[^{}]+\}/g, ""))) loi.push("thiếu furigana: " + x); }
     else if (x && typeof x === "object") for (const i in x) if (!(x.type === "fill" && i === "a")) go(x[i]);

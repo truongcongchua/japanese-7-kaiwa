@@ -42,6 +42,8 @@ Mỗi bài có bốn phần:
 3. **Tình huống.** Hội thoại cho các đề đóng vai ở cuối bài.
 4. **Quiz.**
 
+Ngoài ra có **Bốc tình huống** để tập như khi thi nói: chọn bài, bốc ngẫu nhiên một tình huống, mỗi người lật một thẻ A hoặc B. Thẻ gồm 役割, 状況, すること như role card trong sách. Mỗi bài có một cặp thẻ của sách, các cặp cho tình huống cuối bài là tự soạn.
+
 ![Kaiwa mẫu theo nagare](docs/kaiwa.png)
 
 ### Topic
@@ -116,6 +118,7 @@ firebase.json       cấu hình deploy, danh sách file không đưa lên
 firestore.rules     quyền: mỗi người chỉ đọc và ghi tiến trình của mình
 data/index.js       mục lục hai cuốn sách
 data/kaiwa-XX.js    nội dung bài Kaiwa, kèm kaiwa-XX-quiz.js
+data/role-cards.js  role card A/B cho phần bốc tình huống
 data/topic-XX.js    nội dung bài Topic, kèm topic-XX-quiz.js
 data/quiz-kanji.js  chữ và cách đọc dễ nhầm, dùng làm đáp án nhiễu
 tools/check-quiz.js lệnh kiểm tra dữ liệu
